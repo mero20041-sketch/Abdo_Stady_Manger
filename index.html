@@ -833,6 +833,18 @@ input[type=range]{width:100%;height:24px;accent-color:var(--primary);background:
 .page{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 @media(min-width:700px){.page{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}}
 .bottom-nav{scroll-behavior:auto;scroll-snap-type:none}
+
+/* youtube in-app */
+.yt-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line)}
+.yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-results{display:grid;grid-template-columns:1fr;gap:10px}
+.yt-vid{display:flex;gap:10px;align-items:flex-start;text-align:start;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r-md);padding:8px;cursor:pointer;color:var(--text);font:inherit;width:100%}
+.yt-vid:hover{border-color:var(--primary)}
+.yt-vid img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex-shrink:0;background:#000}
+.yt-vid .vt{font-weight:700;font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yt-vid .vm{font-size:11.5px;color:var(--muted);margin-top:4px}
+button.yt-ch{font:inherit;color:inherit;cursor:pointer;width:100%;text-align:start}
+@media(min-width:700px){.yt-results{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body class="theme-dark">
@@ -1301,10 +1313,43 @@ input[type=range]{width:100%;height:24px;accent-color:var(--primary);background:
         <input id="ytLessonInput" placeholder="اسم الدرس..." onkeydown="if(event.key==='Enter')ytSearchLesson()">
       </div>
     </div>
-    <button class="btn btn-block" style="margin-top:12px;background:#e00;color:#fff" onclick="ytSearchLesson()">🔎 ابحث في يوتيوب عن الدرس</button>
+    <button class="btn btn-block" style="margin-top:12px;background:#e00;color:#fff" onclick="ytSearchLesson()">🔎 ابحث عن الدرس</button>
     <div id="ytCurrentHint" class="tiny muted" style="margin-top:9px;text-align:center"></div>
-    <div id="ytChannels" class="yt-channels" style="margin-top:16px"></div>
+  </div>
+
+  <div class="card" id="ytPlayerCard" style="display:none">
+    <div class="card-head">
+      <div class="card-title" id="ytPlayerTitle" style="min-width:0"></div>
+      <button class="btn btn-sm btn-ghost" onclick="ytClosePlayer()">✖ إغلاق</button>
+    </div>
+    <div class="yt-frame"><iframe id="ytFrame" title="مشغّل يوتيوب" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <a id="ytOutLink" class="tiny" href="#" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:8px;text-align:center;color:var(--muted)">لو الفيديو مش بيشتغل هنا، افتحه على يوتيوب ↗</a>
+  </div>
+
+  <div class="card" id="ytResultsCard" style="display:none">
+    <div class="card-head"><div class="card-title" id="ytResultsTitle"><span class="ico">🔎</span>نتائج البحث</div></div>
+    <div id="ytResults" class="yt-results"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:10px"><span class="ico">📺</span>قنوات المادة</div>
+    <div id="ytChannels" class="yt-channels"></div>
     <div id="ytNote" class="yt-note"></div>
+  </div>
+
+  <div class="card">
+    <details id="ytKeyBox">
+      <summary class="tiny" style="cursor:pointer;color:var(--muted)">⚙️ إعدادات البحث داخل الأب</summary>
+      <p class="tiny muted" style="margin:10px 0">البحث بيشتغل من غير أي إعداد عن طريق خدمة عامة، بس ممكن تقف أو تبطّأ. لو عايزه ثابت، حط مفتاح YouTube Data API بتاعك (مجاني من Google Cloud). بيتحفظ على جهازك بس.</p>
+      <div class="row" style="gap:8px">
+        <input type="password" id="ytApiKey" placeholder="YouTube API key (اختياري)" style="flex:1;direction:ltr">
+        <button class="btn btn-sm" onclick="ytSaveKey()">حفظ</button>
+      </div>
+      <div class="row" style="gap:8px;margin-top:10px">
+        <input id="ytPasteLink" placeholder="أو الصق رابط فيديو يوتيوب هنا" style="flex:1;direction:ltr">
+        <button class="btn btn-sm" onclick="ytPlayLink()">▶ شغّل</button>
+      </div>
+    </details>
   </div>
 </div>
 
@@ -1614,38 +1659,38 @@ input[type=range]{width:100%;height:24px;accent-color:var(--primary);background:
    اللي مفيش له قناة متأكدين منها بيفضل بزرار البحث بس. */
 const YT_CHANNELS = {
   'الفيزياء': [
-    { name: 'م. محمود مجدي', url: 'https://www.youtube.com/@Mr.MahmoudMajdy', topic: 'فيزياء · ثانوية عامة' }
+    { name: 'م. محمود مجدي', url: 'https://www.youtube.com/@Mr.MahmoudMajdy', topic: 'فيزياء · ثانوية عامة', id: 'UCtPSgqq4592QHkggo6Vnx5A' }
   ],
   'الكيمياء': [
-    { name: 'خالد صقر', url: 'https://www.youtube.com/@khaledsakr8181', topic: 'كيمياء · ثانوية عامة' },
-    { name: 'محمد عبدالجواد', url: 'https://www.youtube.com/@magfullmark', topic: 'كيمياء' }
+    { name: 'خالد صقر', url: 'https://www.youtube.com/@khaledsakr8181', topic: 'كيمياء · ثانوية عامة', id: 'UClvucpj2qZ3OUM2not9YVpA' },
+    { name: 'محمد عبدالجواد', url: 'https://www.youtube.com/@magfullmark', topic: 'كيمياء', id: 'UC86Lxry5JBmZBjTtxcdBLDQ' }
   ],
   'الأحياء': [
-    { name: 'د. أحمد الجوهري', url: 'https://www.youtube.com/@Gohary', topic: 'أحياء وعلوم الأرض' },
-    { name: 'Geo Maged Emam', url: 'https://www.youtube.com/@Geomagedemam', topic: 'أحياء وجيولوجيا' }
+    { name: 'د. أحمد الجوهري', url: 'https://www.youtube.com/@Gohary', topic: 'أحياء وعلوم الأرض', id: 'UCN6hQCg6tIs5x6CoYLwXlhQ' },
+    { name: 'Geo Maged Emam', url: 'https://www.youtube.com/@Geomagedemam', topic: 'أحياء وجيولوجيا', id: 'UC0mNnjnpv5DR3Vwb_WiTxQQ' }
   ],
   'الجيولوجيا': [
-    { name: 'Geo Maged Emam', url: 'https://www.youtube.com/@Geomagedemam', topic: 'جيولوجيا وأحياء' },
-    { name: 'د. أحمد الجوهري', url: 'https://www.youtube.com/@Gohary', topic: 'علوم الأرض' }
+    { name: 'Geo Maged Emam', url: 'https://www.youtube.com/@Geomagedemam', topic: 'جيولوجيا وأحياء', id: 'UC0mNnjnpv5DR3Vwb_WiTxQQ' },
+    { name: 'د. أحمد الجوهري', url: 'https://www.youtube.com/@Gohary', topic: 'علوم الأرض', id: 'UCN6hQCg6tIs5x6CoYLwXlhQ' }
   ],
   'الرياضيات البحتة': [
-    { name: 'أحمد السنوسي', url: 'https://www.youtube.com/@elsenussi', topic: 'رياضيات' }
+    { name: 'أحمد السنوسي', url: 'https://www.youtube.com/@elsenussi', topic: 'رياضيات', id: 'UCHAuEJdF3WGWK3F6mpyPpgw' }
   ],
   'الرياضيات التطبيقية': [
-    { name: 'أحمد السنوسي', url: 'https://www.youtube.com/@elsenussi', topic: 'رياضيات' }
+    { name: 'أحمد السنوسي', url: 'https://www.youtube.com/@elsenussi', topic: 'رياضيات', id: 'UCHAuEJdF3WGWK3F6mpyPpgw' }
   ],
   'اللغة الإنجليزية': [
-    { name: 'Dr. Omar Ahmed', url: 'https://www.youtube.com/@Dr_Omar', topic: 'إنجليزي · ثانوية عامة' }
+    { name: 'Dr. Omar Ahmed', url: 'https://www.youtube.com/@Dr_Omar', topic: 'إنجليزي · ثانوية عامة', id: 'UCNXmOQwo9pjj76arUTxuTFQ' }
   ],
   'التاريخ': [
-    { name: 'إبراهيم البحيري', url: 'https://www.youtube.com/@elkhdewy1', topic: 'تاريخ · ثانوية عامة' },
-    { name: 'محمد ناصر', url: 'https://www.youtube.com/@mr.mohamednasser', topic: 'تاريخ' }
+    { name: 'إبراهيم البحيري', url: 'https://www.youtube.com/@elkhdewy1', topic: 'تاريخ · ثانوية عامة', id: 'UCCV7HKPAc7F19M2W6nbdxjg' },
+    { name: 'محمد ناصر', url: 'https://www.youtube.com/@mr.mohamednasser', topic: 'تاريخ', id: 'UC21FQlpKPnub-vbUf3YbH2Q' }
   ],
   'الجغرافيا': [
-    { name: 'أحمد زهران', url: 'https://www.youtube.com/@ahmedzahran_1', topic: 'جغرافيا وتاريخ' }
+    { name: 'أحمد زهران', url: 'https://www.youtube.com/@ahmedzahran_1', topic: 'جغرافيا وتاريخ', id: 'UC2RNZHTenoR_rjLmxL7JnKg' }
   ],
   'علم النفس': [
-    { name: 'طه رمضان', url: 'https://www.youtube.com/@_taharamadan', topic: 'فلسفة وعلم نفس' }
+    { name: 'طه رمضان', url: 'https://www.youtube.com/@_taharamadan', topic: 'فلسفة وعلم نفس', id: 'UC2iJcGbBHoJB3Zf9FKUrV3A' }
   ]
 };
 </script>
@@ -2659,10 +2704,10 @@ function checkScheduledReminders(){
 /* ───────── MUSIC ───────── */
 let noiseNode = null, noiseCtx = null, activeSound = null, masterGain = null;
 const SOUNDS = [
-  { id:'rain',     icon:'🌧️', name:'مطر',      type:'noise', freq:900,  vol:1 },
-  { id:'forest',   icon:'🌲', name:'غابة',     type:'noise', freq:1600, vol:.85 },
-  { id:'ocean',    icon:'🌊', name:'محيط',     type:'noise', freq:420,  vol:1 },
-  { id:'fire',     icon:'🔥', name:'نار',      type:'noise', freq:260,  vol:.95 },
+  { id:'rain',     icon:'🌧️', name:'مطر',      type:'noise', freq:200 },
+  { id:'forest',   icon:'🌲', name:'غابة',     type:'noise', freq:400 },
+  { id:'ocean',    icon:'🌊', name:'محيط',     type:'noise', freq:100 },
+  { id:'fire',     icon:'🔥', name:'نار',      type:'noise', freq:150 },
   { id:'binaural', icon:'🧠', name:'Binaural', type:'binaural' }
 ];
 function initMusicGrid(){
@@ -2670,7 +2715,6 @@ function initMusicGrid(){
   el.innerHTML = SOUNDS.map(s => `<div class="music-btn" id="mb-${s.id}" onclick="toggleSound('${s.id}')">
     <div class="music-icon">${s.icon}</div>
     <div class="music-name">${s.name}</div>
-    <div class="music-eq"><i></i><i></i><i></i></div>
   </div>`).join('');
 }
 function toggleSound(id){
@@ -2693,7 +2737,7 @@ function playSound(s){
     noiseCtx = new (window.AudioContext || window.webkitAudioContext)();
     const vol = parseFloat($('volumeSlider').value || '0.5');
     masterGain = noiseCtx.createGain();
-    masterGain.gain.value = vol * (s.vol || 1);
+    masterGain.gain.value = vol;
     masterGain.connect(noiseCtx.destination);
     if (s.type === 'noise') {
       const len = noiseCtx.sampleRate * 3;
@@ -2703,9 +2747,8 @@ function playSound(s){
       const src = noiseCtx.createBufferSource();
       src.buffer = buf; src.loop = true;
       const filter = noiseCtx.createBiquadFilter();
-      filter.type = 'lowpass'; filter.frequency.value = s.freq || 600;
-      const g2 = noiseCtx.createGain(); g2.gain.value = .55;
-      src.connect(filter); filter.connect(g2); g2.connect(masterGain);
+      filter.type = 'lowpass'; filter.frequency.value = s.freq || 300;
+      src.connect(filter); filter.connect(masterGain);
       src.start();
       noiseNode = [src];
     } else {
@@ -2713,8 +2756,7 @@ function playSound(s){
       const Lp = noiseCtx.createStereoPanner(), Rp = noiseCtx.createStereoPanner();
       L.frequency.value = 200; R.frequency.value = 210;
       Lp.pan.value = -1; Rp.pan.value = 1;
-      const g = noiseCtx.createGain(); g.gain.value = .18;
-      L.connect(Lp); R.connect(Rp); Lp.connect(g); Rp.connect(g); g.connect(masterGain);
+      L.connect(Lp); R.connect(Rp); Lp.connect(masterGain); Rp.connect(masterGain);
       L.start(); R.start();
       noiseNode = [L, R];
     }
@@ -3441,6 +3483,8 @@ function changeWeight(subj, delta){
 }
 
 /* ───────── YOUTUBE ───────── */
+const YT_PIPED = ['https://api.piped.private.coffee'];
+let ytLastQuery = '';
 function renderYoutube(){
   const sel = $('ytSubjSelect'); if (!sel) return;
   const prev = sel.value;
@@ -3456,21 +3500,103 @@ function renderYoutube(){
       ? `الدرس الحالي: ${activeLesson.subj} — ${activeLesson.lesson}`
       : 'مفيش درس نشط دلوقتي — تقدر تكتب اسم الدرس فوق.';
   }
+  const kb = $('ytApiKey'); if (kb && !kb.value) kb.value = localStorage.getItem('genius_yt_key') || '';
   const box = $('ytChannels'), note = $('ytNote');
   const chans = (YT_CHANNELS[subj] || []);
   if (box) {
     box.innerHTML = chans.length
-      ? chans.map(c => `<a class="yt-ch" href="${c.url}" target="_blank" rel="noopener noreferrer">
+      ? chans.map((c, i) => `<button type="button" class="yt-ch" onclick="ytOpenChannel('${esc(subj).replace(/'/g, "&#39;")}',${i})">
           <span class="yt-ico">▶</span>
           <span class="yt-nm">${esc(c.name)}</span>
           <span class="yt-tp">${esc(c.topic || '')}</span>
-        </a>`).join('')
-      : `<div class="empty" style="grid-column:1/-1"><div class="empty-ico">🔎</div><div class="empty-title">مفيش قنوات متأكدين منها للمادة دي</div><div class="empty-hint">استخدم زرار البحث فوق — هتلاقي شرح الدرس بالظبط.</div></div>`;
+        </button>`).join('')
+      : `<div class="empty" style="grid-column:1/-1"><div class="empty-ico">🔎</div><div class="empty-title">مفيش قنوات متأكدين منها للمادة دي</div><div class="empty-hint">استخدم زرار البحث فوق — هتلاقي النتائج هنا جوه الأب.</div></div>`;
   }
   if (note) {
     note.style.display = chans.length ? 'block' : 'none';
-    note.textContent = 'القنوات دي عربية ومتأكدين إنها موجودة وبتشرح المادة. الترتيب حسب الفايدة.';
+    note.textContent = 'القنوات دي عربية ومتأكدين إنها موجودة وبتشرح المادة. اضغط على قناة تشوف فيديوهاتها هنا.';
   }
+}
+function ytShowPlayer(src, title, outUrl){
+  const card = $('ytPlayerCard'); if (!card) return;
+  card.style.display = 'block';
+  $('ytFrame').src = src;
+  $('ytPlayerTitle').textContent = title || '';
+  $('ytOutLink').href = outUrl || 'https://www.youtube.com/';
+  try { card.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch(e){}
+}
+function ytClosePlayer(){
+  const f = $('ytFrame'); if (f) f.src = 'about:blank';
+  const c = $('ytPlayerCard'); if (c) c.style.display = 'none';
+}
+function ytPlay(id, title){
+  if (!/^[\w-]{11}$/.test(id)) return;
+  ytShowPlayer(`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&hl=ar`, '▶ ' + (title || ''), `https://www.youtube.com/watch?v=${id}`);
+}
+function ytOpenChannel(subj, i){
+  const list = YT_CHANNELS[$('ytSubjSelect').value] || [];
+  const c = list[i]; if (!c || !c.id) return;
+  const uploads = 'UU' + c.id.slice(2);
+  ytShowPlayer(`https://www.youtube-nocookie.com/embed/videoseries?list=${uploads}&hl=ar`, '📺 ' + c.name, c.url);
+}
+function ytPlayLink(){
+  const v = ($('ytPasteLink').value || '').trim();
+  const m = v.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+  if (!m) { showNotif('الرابط مش واضح — الصق رابط فيديو يوتيوب', 'error'); return; }
+  ytPlay(m[1], 'فيديو من رابط');
+}
+function ytSaveKey(){
+  const k = ($('ytApiKey').value || '').trim();
+  if (k) localStorage.setItem('genius_yt_key', k); else localStorage.removeItem('genius_yt_key');
+  showNotif(k ? 'تم حفظ المفتاح ✅' : 'تم مسح المفتاح');
+}
+function ytCard(v){
+  return `<button type="button" class="yt-vid" onclick="ytPlay('${v.id}', this.dataset.t)" data-t="${esc(v.title)}">
+    <img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg">
+    <span style="min-width:0"><span class="vt">${esc(v.title)}</span><span class="vm" style="display:block">${esc(v.channel || '')}${v.meta ? ' · ' + esc(v.meta) : ''}</span></span>
+  </button>`;
+}
+async function ytFetchJson(url, ms){
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms || 9000);
+  try { const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw new Error('http ' + r.status); return await r.json(); }
+  finally { clearTimeout(t); }
+}
+async function ytSearchApi(q){
+  const key = localStorage.getItem('genius_yt_key');
+  if (!key) return null;
+  const u = 'https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=15&relevanceLanguage=ar&safeSearch=strict&q=' + encodeURIComponent(q) + '&key=' + encodeURIComponent(key);
+  const d = await ytFetchJson(u, 10000);
+  return (d.items || []).filter(i => i.id && i.id.videoId).map(i => ({ id: i.id.videoId, title: i.snippet.title, channel: i.snippet.channelTitle, meta: '' }));
+}
+async function ytSearchPiped(q){
+  for (const base of YT_PIPED) {
+    try {
+      const d = await ytFetchJson(base + '/search?filter=videos&q=' + encodeURIComponent(q), 9000);
+      const out = (d.items || []).map(i => {
+        const m = (i.url || '').match(/v=([\w-]{11})/);
+        return m ? { id: m[1], title: i.title, channel: i.uploaderName, meta: i.uploadedDate || '' } : null;
+      }).filter(Boolean);
+      if (out.length) return out.slice(0, 15);
+    } catch(e){}
+  }
+  return null;
+}
+async function ytRunSearch(q){
+  ytLastQuery = q;
+  const card = $('ytResultsCard'), box = $('ytResults'), title = $('ytResultsTitle');
+  card.style.display = 'block';
+  title.innerHTML = '<span class="ico">🔎</span>' + esc(q);
+  box.innerHTML = '<div class="empty-hint" style="grid-column:1/-1">⏳ بدوّر...</div>';
+  try { card.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch(e){}
+  let res = null, apiErr = false;
+  try { res = await ytSearchApi(q); } catch(e){ apiErr = true; }
+  if (!res || !res.length) { try { res = await ytSearchPiped(q); } catch(e){} }
+  if (q !== ytLastQuery) return;
+  if (res && res.length) { box.innerHTML = res.map(ytCard).join(''); return; }
+  box.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="empty-ico">📡</div>
+    <div class="empty-title">البحث جوه الأب مش متاح دلوقتي</div>
+    <div class="empty-hint">${apiErr ? 'المفتاح اللي حطيته مش شغال أو خلصت الحصة. ' : 'الخدمة العامة المجانية مش بتردّ. '}افتح الإعدادات تحت وحط مفتاح YouTube API بتاعك، أو جرّب تاني بعد شوية. القنوات تحت لسه بتشتغل جوه الأب.</div>
+    <a class="btn btn-sm" style="margin-top:10px" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}">افتح البحث على يوتيوب ↗</a></div>`;
 }
 function ytSearchLesson(){
   const sel = $('ytSubjSelect');
@@ -3478,8 +3604,7 @@ function ytSearchLesson(){
   let lesson = ($('ytLessonInput').value || '').trim();
   if (!lesson && activeLesson && activeLesson.subj === subj) lesson = activeLesson.lesson;
   const q = [subj, lesson, 'شرح'].filter(Boolean).join(' ').trim() || subj || 'مذاكرة';
-  const url = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
-  window.open(url, '_blank', 'noopener');
+  ytRunSearch(q);
 }
 
 /* ───────── CLOUD SYNC (Firebase, lazy) ───────── */
@@ -3854,4 +3979,4 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else init();
 </script>
 </body>
-        </html>
+   </html>
