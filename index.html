@@ -425,6 +425,7 @@ onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();docum
 </div><!-- ═══════════════ SETTINGS ═══════════════ -->
 <div id=page-settings class=page><div class=page-head>
 <button class=ca onclick=J()>← الرئيسية</button><div class=er><div class=aj style="margin-bottom:10px"><span class=ico>🧭</span>مسارك وموادك</div><p class=bj style="margin:0 0 10px">اختار مسارك (أدبي / علمي / جامعة) والتطبيق يظبط موادك. اختيارك بيتحفظ على حسابك لو مسجّل دخول، فمش هيتسألك تاني على أي جهاز.</p><div class="tiny muted" id=cgProfLine style=margin-bottom:10px></div><button class="btn btn-soft" onclick="cgWizOpen()">اختار مسارك</button></div>
+<div class=er><div class=aj style="margin-bottom:10px"><span class=ico>🧹</span>تنظيف المواد</div><p class=bj style="margin:0 0 10px">لو عايز تشيل المواد اللي مش من مسارك — بكل الدروس والجلسات والبطاقات اللي جواها — امسحهم من هنا. مفيش حاجة بتتمسح لوحدها.</p><button class="btn btn-soft" onclick="cgCleanOpen()">امسح المواد اللي مش من مساري</button><div class="tiny muted" id=cgCleanLast style="margin-top:12px"></div></div>
 <h1>⚙️ الإعدادات</h1></div>
 <div class=er><div class=aj style=margin-bottom:14px><span class=ico>🎨</span>السمات</div><div class=theme-grid id=themeGrid>
 <div class=theme-opt data-theme=dark onclick="qs('dark',this)"><span class=ez><i style=background:#0f172a></i><i style=background:#22c55e></i></span>🌑 داكن</div><div class=theme-opt data-theme=ocean onclick="qs('ocean',this)"><span class=ez><i style=background:#0c1a2e></i><i style=background:#06b6d4></i></span>🌊 أزرق</div><div class=theme-opt data-theme=sunset onclick="qs('sunset',this)"><span class=ez><i style=background:#1c0a00></i><i style=background:#f97316></i></span>🌅 غروب</div><div class=theme-opt data-theme=lavender onclick="qs('lavender',this)"><span class=ez><i style=background:#0d0f1a></i><i style=background:#a78bfa></i></span>💜 بنفسجي</div><div class=theme-opt data-theme=light onclick="qs('light',this)"><span class=ez><i style=background:#f1f5f9></i><i style=background:#16a34a></i></span>☀️ فاتح</div></div>
@@ -504,6 +505,12 @@ onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();docum
 <div class=cg-wiz-box role=dialog aria-modal=true aria-labelledby=cgWizTitle>
 <div class=cg-wiz-head><div class=cg-wiz-title id=cgWizTitle>موادك</div><button class=cg-x onclick="cgWizClose(false)" aria-label="إغلاق">✕</button></div>
 <div id=cgWizBody class=cg-wiz-body></div>
+</div>
+</div>
+<div id=cgClean class=cg-wiz aria-hidden=true>
+<div class=cg-wiz-box role=dialog aria-modal=true aria-labelledby=cgCleanTitle>
+<div class=cg-wiz-head><div class=cg-wiz-title id=cgCleanTitle>مسح المواد</div><button class=cg-x onclick="cgCleanClose()" aria-label="إغلاق">✕</button></div>
+<div id=cgCleanBody class=cg-wiz-body></div>
 </div>
 </div>
 </main>
@@ -1593,6 +1600,7 @@ const el=o("cgProfLine")
 if(!el)return
 const p=cgProf()
 el.textContent=p.done&&p.label?"مسارك الحالي: "+p.label:"لسه مختارتش مسارك — اختار وهضيف موادك تلقائيًا."
+cgCleanRenderLast()
 }
 function cgNorm(t){return String(t||"").replace(/[\s\u0640]/g,"").replace(/[\u0623\u0625\u0622]/g,"\u0627").replace(/\u0629/g,"\u0647").replace(/\u0649/g,"\u064a")}
 function cgHave(name){return E.some(function(x){if(!x||!x.name)return false;const a=cgNorm(x.name),b=cgNorm(name);return a===b||a.indexOf(b)===0||b.indexOf(a)===0})}
@@ -1737,6 +1745,7 @@ E.forEach(function(x){if(x&&x.name)names[x.name]=1})
 const uniq=[]
 prevAdded.concat(newlyAdded).forEach(function(nm){if(names[nm]&&uniq.indexOf(nm)<0)uniq.push(nm)})
 p.added=uniq
+p.picked=Object.keys(pickedSet)
 const prevRemoved=Array.isArray(p.removed)?p.removed:[]
 const rmSet={}
 prevRemoved.forEach(function(nm){if(!pickedSet[nm])rmSet[nm]=1})
@@ -1802,7 +1811,7 @@ rows+
 cgKeepNote()
 }
 function cgInit(){
-try{const wz=o("cgWiz");if(wz&&wz.parentNode!==document.body)document.body.appendChild(wz)}catch(e){}
+try{["cgWiz","cgClean"].forEach(function(id){const w=o(id);if(w&&w.parentNode!==document.body)document.body.appendChild(w)})}catch(e){}
 cgHookCloud()
 cgApplyRemovals()
 cgRender();cgRenderDaily();cgProfLine()
@@ -1810,6 +1819,103 @@ const st=cgState()
 if(!cgForDay(st))cgEnsureDaily()
 cgAskSetupWhenReady()
 }
+/* ══════════ CLEANUP · امسح المواد اللي مش من مساري ══════════ */
+const CG_CLEAN_KEY="genius_cleanup_v1"
+function cgPickedNames(){
+const p=cgProf()
+if(Array.isArray(p.picked)&&p.picked.length)return p.picked
+if(p.path==="uni"&&p.faculty&&CG_UNI_SETS[p.faculty])return CG_UNI_SETS[p.faculty].slice()
+if(p.path&&CG_SETS[p.path])return CG_SETS[p.path].slice()
+return []
+}
+function cgSubjCounts(name){
+const out={name:name,lessons:0,sessions:0,cards:0}
+try{const sub=E.find(function(x){return x&&x.name===name});if(sub&&Array.isArray(sub.lessons))out.lessons=sub.lessons.length}catch(e){}
+try{if(typeof x!=="undefined"&&Array.isArray(x))out.sessions=x.filter(function(it){return it&&it.subj===name}).length}catch(e){}
+try{if(typeof P!=="undefined"&&Array.isArray(P))out.cards=P.filter(function(it){return it&&it.subj===name}).length}catch(e){}
+return out
+}
+function cgCleanList(){
+const picked=cgPickedNames()
+if(!picked.length)return[]
+const out=[]
+E.forEach(function(s2){
+if(!s2||!s2.name)return
+const isPicked=picked.some(function(pn){return cgSame(pn,s2.name)})
+if(isPicked)return
+out.push(cgSubjCounts(s2.name))
+})
+return out
+}
+function cgCountsText(c){
+const bits=[]
+if(c.lessons)bits.push(c.lessons+" درس")
+if(c.sessions)bits.push(c.sessions+" جلسة")
+if(c.cards)bits.push(c.cards+" بطاقة")
+return bits.length?bits.join("، "):"مفيش شغل جواها"
+}
+function cgCleanRenderLast(){
+const el=o("cgCleanLast")
+if(!el)return
+const rec=a(CG_CLEAN_KEY,{})||{}
+if(!rec.ts||!Array.isArray(rec.items)||!rec.items.length){el.textContent="";return}
+let when=""
+try{when=d(new Date(rec.ts).toISOString().slice(0,10))}catch(e){}
+el.innerHTML='<div style="font-weight:800;margin-bottom:6px;color:var(--as)">آخر مسح — '+u(when)+'</div>'+
+rec.items.map(function(it){return '<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span>'+u(it.name)+'</span><span>'+u(cgCountsText(it))+'</span></div>'}).join("")
+}
+function cgCleanOpen(){
+const box=o("cgCleanBody")
+if(!box)return
+const list=cgCleanList()
+if(!list.length){
+box.innerHTML='<div class=cg-wiz-note style="color:var(--as)">مفيش مواد زيادة — كل موادك من مسارك.</div><div class=cg-wiz-actions><button class="btn bg" onclick="cgCleanClose()">تمام</button></div>'
+}else{
+const t={lessons:0,sessions:0,cards:0}
+list.forEach(function(c){t.lessons+=c.lessons;t.sessions+=c.sessions;t.cards+=c.cards})
+box.innerHTML='<div class=cg-wiz-note style="text-align:start;color:var(--as)">المواد دي مش من مسارك. لو مسحتهم، الدروس والجلسات والبطاقات اللي جواهم هيتمسحوا معاهم ومش هيرجعوا.</div>'+
+list.map(function(c){return '<div class=cg-srow style="cursor:default"><span class=cg-sname>'+u(c.name)+'</span><span class=cg-shave>'+u(cgCountsText(c))+'</span></div>'}).join("")+
+'<div class=cg-wiz-note style="color:var(--as)">الإجمالي: '+t.lessons+' درس، '+t.sessions+' جلسة، '+t.cards+' بطاقة</div>'+
+'<div class=cg-wiz-actions><button class="btn ai" onclick="cgCleanConfirm()">امسحهم خلاص</button><button class="btn bg" onclick="cgCleanClose()">إلغاء</button></div>'
+}
+const w=o("cgClean")
+if(w){w.classList.add("open");w.setAttribute("aria-hidden","false")}
+try{document.body.style.overflow="hidden"}catch(e){}
+}
+function cgCleanClose(){
+const w=o("cgClean")
+if(w){w.classList.remove("open");w.setAttribute("aria-hidden","true")}
+try{document.body.style.overflow=""}catch(e){}
+}
+function cgDropSubj(arr,name){
+if(!Array.isArray(arr))return
+for(let i=arr.length-1;i>=0;i--){const it=arr[i];if(it&&typeof it==="object"&&it.subj===name)arr.splice(i,1)}
+}
+function cgCleanConfirm(){
+const list=cgCleanList()
+if(!list.length){cgCleanClose();return}
+const items=list.map(function(c){return{name:c.name,lessons:c.lessons,sessions:c.sessions,cards:c.cards}})
+items.forEach(function(it){
+cgDropSubj(A,it.name);cgDropSubj(C,it.name);cgDropSubj(T,it.name);cgDropSubj(M,it.name)
+cgDropSubj(D,it.name);cgDropSubj(k,it.name);cgDropSubj(x,it.name);cgDropSubj(P,it.name)
+for(let i=E.length-1;i>=0;i--){if(E[i]&&E[i].name===it.name)E.splice(i,1)}
+})
+const isDef=function(nm){try{return Array.isArray(s)&&s.indexOf(nm)>=0}catch(e){return false}}
+const pr=cgProf()
+const rm=Array.isArray(pr.removed)?pr.removed.slice():[]
+items.forEach(function(it){if(isDef(it.name)&&rm.indexOf(it.name)<0)rm.push(it.name)})
+pr.removed=rm
+pr.added=(Array.isArray(pr.added)?pr.added:[]).filter(function(nm){return !items.some(function(it){return it.name===nm})})
+cgProfSave(pr)
+try{N()}catch(e){}
+try{if(typeof Zo==="function")Zo()}catch(e){}
+try{i(CG_CLEAN_KEY,{ts:Date.now(),items:items})}catch(e){}
+cgCleanClose()
+try{Rt()}catch(e){}
+cgCleanRenderLast()
+z("اتمسحت "+items.length+" مادة بكل اللي جواها","success")
+}
+
 cgInit()
 </script></body>
 </html>
