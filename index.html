@@ -86,6 +86,57 @@
 #page-stopwatch .sw-lap-cs{font-size:.72em;font-weight:700;color:var(--ao)}
 #page-stopwatch .sw-lap-sum{direction:ltr;font-family:var(--bc);font-variant-numeric:tabular-nums;font-size:12px;font-weight:700;color:var(--ao)}
 #page-stopwatch .sw-lap-best .sw-lap-t{color:var(--af)}
+<style id=cgui>
+#page-terms .cg-points{display:inline-flex;align-items:baseline;gap:6px;background:var(--aw);border:1px solid var(--aj);border-radius:var(--ah);padding:7px 14px;flex:none}
+#page-terms .cg-points b{font-size:18px;font-weight:900;color:var(--af);font-variant-numeric:tabular-nums}
+#page-terms .cg-points span{font-size:11px;color:var(--ao);font-weight:700}
+.cg-card{margin-bottom:14px}
+.cg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.cg-subj{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.3px;color:var(--af);background:var(--aw);border:1px solid color-mix(in srgb,var(--af) 28%,transparent);border-radius:var(--ah);padding:3px 10px;flex:none}
+.cg-x{background:transparent;border:0;color:var(--ao);font-size:15px;line-height:1;padding:4px 7px;cursor:pointer;border-radius:8px;font-family:var(--ax)}
+.cg-x:hover{color:var(--as);background:var(--av)}
+.cg-term{font-size:19px;font-weight:900;letter-spacing:-.2px;color:var(--as);line-height:1.4;margin-bottom:7px}
+.cg-def{font-size:13px;line-height:1.9;color:color-mix(in srgb,var(--as) 84%,transparent)}
+.cg-q{margin-top:11px;border-top:1px solid var(--ba);padding-top:10px}
+.cg-q summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--af);list-style:none}
+.cg-q summary::-webkit-details-marker{display:none}
+.cg-q summary::after{content:" +";font-weight:900}
+.cg-q[open] summary::after{content:" \2212"}
+.cg-a{margin-top:8px;font-size:12.5px;line-height:1.85;color:var(--as)}
+.cg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}
+.cg-pt{font-size:11.5px;font-weight:800;color:var(--af)}
+.cg-load .cg-term{color:var(--ao);font-size:15px;font-weight:800}
+.cg-hist{background:var(--bd);border:1px solid var(--aj);border-radius:var(--bb);padding:10px 12px}
+.cg-hist summary{display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none}
+.cg-hist summary::-webkit-details-marker{display:none}
+.cg-hterm{flex:1;min-width:0;font-size:13.5px;font-weight:800;color:var(--as);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cg-hdate{font-size:10.5px;color:var(--ao);font-weight:700;flex:none}
+.cg-hist .cg-def{margin-top:10px}
+.cg-q2{margin-top:9px;font-size:12.5px;line-height:1.85;color:var(--as)}
+.cg-a2{margin-top:6px;font-size:12.5px;line-height:1.85;color:var(--af)}
+.cg-wiz{position:fixed;inset:0;z-index:99999;display:none;align-items:flex-end;justify-content:center;background:rgba(2,6,23,.74);backdrop-filter:blur(5px);padding:0;height:100vh;height:100dvh}
+.cg-wiz.open{display:flex}
+.cg-wiz-box{width:100%;max-width:540px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--bg);border:1px solid var(--aj);border-radius:22px 22px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:var(--ae)}
+.cg-wiz-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.cg-wiz-title{font-size:17px;font-weight:900;color:var(--as)}
+.cg-wiz-body{display:flex;flex-direction:column;gap:9px}
+.cg-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--bd);border:1px solid var(--aj);border-radius:var(--ay);padding:13px 14px;cursor:pointer;color:var(--as);font-family:var(--ax);font-size:14.5px;font-weight:800;transition:.15s}
+.cg-opt:hover{border-color:var(--af);background:var(--av)}
+.cg-opt small{display:block;font-size:11px;font-weight:600;color:var(--ao);margin-top:3px}
+.cg-opt-ico{font-size:20px;line-height:1;flex:none}
+.cg-opt-txt{flex:1;min-width:0}
+.cg-wiz-note{font-size:11.5px;line-height:1.8;color:var(--ao);text-align:center;margin-top:6px}
+.cg-srow{display:flex;align-items:center;gap:10px;background:var(--bd);border:1px solid var(--aj);border-radius:var(--bb);padding:10px 12px;cursor:pointer}
+.cg-srow.on{border-color:color-mix(in srgb,var(--af) 45%,transparent);background:var(--aw)}
+.cg-box{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--aj);display:grid;place-items:center;font-size:11px;font-weight:900;color:var(--af);flex:none}
+.cg-srow.on .cg-box{border-color:var(--af);background:color-mix(in srgb,var(--af) 18%,transparent)}
+.cg-srow.has{opacity:.55;cursor:default}
+.cg-srow.has .cg-box{border-color:color-mix(in srgb,var(--af) 40%,transparent);color:var(--ao)}
+.cg-sname{flex:1;min-width:0;font-size:13px;font-weight:700;color:var(--as)}
+.cg-shave{font-size:10.5px;color:var(--ao);flex:none}
+.cg-wiz-actions{display:flex;gap:8px;margin-top:6px}
+.cg-wiz-actions .btn{flex:1}
+</style>
 </style>
 </head>
 <body class=theme-dark><!-- ═══ HEADER ═══ -->
@@ -105,6 +156,7 @@
 <div id=page-home class="page active"><div class=page-head>
 <div style=min-width:0><h1>أهلاً بعودتك 👋</h1><div class=page-sub id=homeDate>—</div></div>
 <div class=ea></div><button class=es onclick="switchTab('subjects')" style=cursor:pointer>📚 ابدأ جلسة</button></div>
+<div id=cardDaily></div>
 <!-- TIMER -->
 <div class="er bb"><div class=z role=tablist aria-label="مدة الجلسة">
 <button class="cl active" onclick=et(25,this)>📚 25د</button><button class=cl onclick=et(5,this)>☕ 5د</button><button class=cl onclick=et(15,this)>🛌 15د</button><button class=cl onclick=et(45,this)>🔥 45د</button><button class=cl onclick=et(60,this)>⚡ ساعة</button></div>
@@ -372,7 +424,8 @@ onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();docum
 </div><div class=da>الرسايل بتتبعت لسيرفر المساعد بتاع التطبيق، ومحفوظة على جهازك بس. الردود ممكن تغلط — راجعها.</div></div>
 </div><!-- ═══════════════ SETTINGS ═══════════════ -->
 <div id=page-settings class=page><div class=page-head>
-<button class=ca onclick=J()>← الرئيسية</button><h1>⚙️ الإعدادات</h1></div>
+<button class=ca onclick=J()>← الرئيسية</button><div class=er><div class=aj style="margin-bottom:10px"><span class=ico>🧭</span>مسارك وموادك</div><p class=bj style="margin:0 0 10px">اختار مسارك (أدبي / علمي / جامعة) والتطبيق يضيف موادك لوحده في قسم مادة.</p><div class="tiny muted" id=cgProfLine style=margin-bottom:10px></div><button class="btn btn-soft" onclick="cgWizOpen()">اختار مسارك</button></div>
+<h1>⚙️ الإعدادات</h1></div>
 <div class=er><div class=aj style=margin-bottom:14px><span class=ico>🎨</span>السمات</div><div class=theme-grid id=themeGrid>
 <div class=theme-opt data-theme=dark onclick="qs('dark',this)"><span class=ez><i style=background:#0f172a></i><i style=background:#22c55e></i></span>🌑 داكن</div><div class=theme-opt data-theme=ocean onclick="qs('ocean',this)"><span class=ez><i style=background:#0c1a2e></i><i style=background:#06b6d4></i></span>🌊 أزرق</div><div class=theme-opt data-theme=sunset onclick="qs('sunset',this)"><span class=ez><i style=background:#1c0a00></i><i style=background:#f97316></i></span>🌅 غروب</div><div class=theme-opt data-theme=lavender onclick="qs('lavender',this)"><span class=ez><i style=background:#0d0f1a></i><i style=background:#a78bfa></i></span>💜 بنفسجي</div><div class=theme-opt data-theme=light onclick="qs('light',this)"><span class=ez><i style=background:#f1f5f9></i><i style=background:#16a34a></i></span>☀️ فاتح</div></div>
 <div class=theme-section-label>✨ GENIUS THEMES</div><div class=theme-grid>
@@ -427,9 +480,35 @@ onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();docum
 <div id=swLapsEmpty class="tiny muted" style=text-align:center;padding:4px 0>لسه مفيش لفات. اضغط «لفة» وانت شغال.</div>
 </div>
 </div>
+<!-- ═══════════════ TERMS / DAILY CARDS ═══════════════ -->
+<div id=page-terms class=page>
+<div class=page-head>
+<div class=ea><h1>مصطلحات</h1><div class=page-sub>كارت كل يوم، واسأل عن أي مصطلح</div></div>
+<div class=cg-points><b id=cgPoints>0</b><span>نقطة</span></div>
+</div>
+<div class=er>
+<div class=aj style=margin-bottom:10px><span class=ico>🔎</span>عايز كارت عن مصطلح معين؟</div>
+<div class=s><input id=cgAskInput placeholder="اكتب المصطلح… مثال: قانون أوم" maxlength=80 onkeydown="if(event.key==='Enter')cgAsk()"><button class=btn id=cgAskBtn onclick=cgAsk()>اعمل كارت</button></div>
+<div class="tiny muted" id=cgAskMsg style=margin-top:8px></div>
+</div>
+<div id=cgResult></div>
+<div id=cgToday></div>
+<div class=er>
+<div class=aj style="margin-bottom:10px"><span class=ico>🗂️</span>الكروت اللي شفتها <span class="tiny muted" id=cgCount></span></div>
+<div id=cgHistory class=y></div>
+<div id=cgEmpty class="tiny muted" style=text-align:center;padding:4px 0>لسه مفيش كروت. أول كارت بييجي لوحده أول ما تفتح التطبيق في يوم جديد.</div>
+</div>
+</div>
+<!-- ═══════════════ SUBJECTS WIZARD ═══════════════ -->
+<div id=cgWiz class=cg-wiz aria-hidden=true>
+<div class=cg-wiz-box role=dialog aria-modal=true aria-labelledby=cgWizTitle>
+<div class=cg-wiz-head><div class=cg-wiz-title id=cgWizTitle>موادك</div><button class=cg-x onclick="cgWizClose(false)" aria-label="إغلاق">✕</button></div>
+<div id=cgWizBody class=cg-wiz-body></div>
+</div>
+</div>
 </main>
 <!-- ═══ BOTTOM NAV ═══ -->
-<nav class=ae id=bottomNav aria-label=التنقل><div class="bnav-item active" id=bnav-home onclick="switchTab('home')"><span class=bnav-icon>🏠</span><span class=bnav-label>الرئيسية</span></div><div class=bnav-item id=bnav-stopwatch onclick="switchTab('stopwatch')"><span class=bnav-icon>⏱️</span><span class=bnav-label>عدّاد</span></div><div class=bnav-item id=bnav-ai onclick="switchTab('ai')"><span class=bnav-icon>🤖</span><span class=bnav-label>المساعد</span></div><div class=bnav-item id=bnav-subjects onclick="switchTab('subjects')"><span class=bnav-icon>📚</span><span class=bnav-label>مادة</span></div><div class=bnav-item id=bnav-scheduled onclick="switchTab('scheduled')"><span class=bnav-icon>📅</span><span class=bnav-label>مجدول</span></div><div class=bnav-item id=bnav-skipped onclick="switchTab('skipped')"><span class=bnav-icon>🚫</span><span class=bnav-label>لن تُدرس</span></div><div class=bnav-item id=bnav-stats onclick="switchTab('stats')"><span class=bnav-icon>📊</span><span class=bnav-label>إحصائيات</span></div><div class=bnav-item id=bnav-goals onclick="switchTab('goals')"><span class=bnav-icon>🎯</span><span class=bnav-label>الأهداف</span></div><div class=bnav-item id=bnav-schedule onclick="switchTab('schedule')"><span class=bnav-icon>🗓️</span><span class=bnav-label>الجدول</span></div><div class=bnav-item id=bnav-music onclick="switchTab('music')"><span class=bnav-icon>🎵</span><span class=bnav-label>موسيقى</span></div><div class=bnav-item id=bnav-youtube onclick="switchTab('youtube')"><span class=bnav-icon>▶️</span><span class=bnav-label>يوتيوب</span></div><div class=bnav-item id=bnav-achievements onclick="switchTab('achievements')"><span class=bnav-icon>🏆</span><span class=bnav-label>الإنجازات</span></div><div class=bnav-item id=bnav-reminders onclick="switchTab('reminders')"><span class=bnav-icon>🔔</span><span class=bnav-label>تذكيرات</span></div><div class=bnav-item id=bnav-flashcards onclick="switchTab('flashcards')"><span class=bnav-icon>🃏</span><span class=bnav-label>بطاقات</span></div><div class=bnav-item id=bnav-weights onclick="switchTab('weights')"><span class=bnav-icon>⚖️</span><span class=bnav-label>موازين</span></div><div class=bnav-item id=bnav-leaderboard onclick="switchTab('leaderboard')"><span class=bnav-icon>🥇</span><span class=bnav-label>ترتيب</span></div><div class=bnav-item id=bnav-settings onclick="switchTab('settings')"><span class=bnav-icon>⚙️</span><span class=bnav-label>الإعدادات</span></div></nav>
+<nav class=ae id=bottomNav aria-label=التنقل><div class="bnav-item active" id=bnav-home onclick="switchTab('home')"><span class=bnav-icon>🏠</span><span class=bnav-label>الرئيسية</span></div><div class=bnav-item id=bnav-stopwatch onclick="switchTab('stopwatch')"><span class=bnav-icon>⏱️</span><span class=bnav-label>عدّاد</span></div><div class=bnav-item id=bnav-ai onclick="switchTab('ai')"><span class=bnav-icon>🤖</span><span class=bnav-label>المساعد</span></div><div class=bnav-item id=bnav-subjects onclick="switchTab('subjects')"><span class=bnav-icon>📚</span><span class=bnav-label>مادة</span></div><div class=bnav-item id=bnav-scheduled onclick="switchTab('scheduled')"><span class=bnav-icon>📅</span><span class=bnav-label>مجدول</span></div><div class=bnav-item id=bnav-skipped onclick="switchTab('skipped')"><span class=bnav-icon>🚫</span><span class=bnav-label>لن تُدرس</span></div><div class=bnav-item id=bnav-stats onclick="switchTab('stats')"><span class=bnav-icon>📊</span><span class=bnav-label>إحصائيات</span></div><div class=bnav-item id=bnav-goals onclick="switchTab('goals')"><span class=bnav-icon>🎯</span><span class=bnav-label>الأهداف</span></div><div class=bnav-item id=bnav-schedule onclick="switchTab('schedule')"><span class=bnav-icon>🗓️</span><span class=bnav-label>الجدول</span></div><div class=bnav-item id=bnav-music onclick="switchTab('music')"><span class=bnav-icon>🎵</span><span class=bnav-label>موسيقى</span></div><div class=bnav-item id=bnav-youtube onclick="switchTab('youtube')"><span class=bnav-icon>▶️</span><span class=bnav-label>يوتيوب</span></div><div class=bnav-item id=bnav-achievements onclick="switchTab('achievements')"><span class=bnav-icon>🏆</span><span class=bnav-label>الإنجازات</span></div><div class=bnav-item id=bnav-reminders onclick="switchTab('reminders')"><span class=bnav-icon>🔔</span><span class=bnav-label>تذكيرات</span></div><div class=bnav-item id=bnav-flashcards onclick="switchTab('flashcards')"><span class=bnav-icon>🃏</span><span class=bnav-label>بطاقات</span></div><div class=bnav-item id=bnav-terms onclick="switchTab('terms')"><span class=bnav-icon>🧠</span><span class=bnav-label>مصطلحات</span></div><div class=bnav-item id=bnav-weights onclick="switchTab('weights')"><span class=bnav-icon>⚖️</span><span class=bnav-label>موازين</span></div><div class=bnav-item id=bnav-leaderboard onclick="switchTab('leaderboard')"><span class=bnav-icon>🥇</span><span class=bnav-label>ترتيب</span></div><div class=bnav-item id=bnav-settings onclick="switchTab('settings')"><span class=bnav-icon>⚙️</span><span class=bnav-label>الإعدادات</span></div></nav>
 <!-- ═══ STOP MODAL ═══ -->
 <div class="dk center hidden" id=stopModal><div class=ei>
 <div class=bn>⏹</div><h3>إيقاف نهائي</h3><p id=stopModalDesc>هل أتممت دراسة هذا الدرس؟</p><div class=f>
@@ -463,14 +542,14 @@ if(!t||!e)return
 if(!("Notification"in window))return void(e.textContent="المتصفح ده مش بيدعم الإشعارات — التذكيرات هتظهر جوه التطبيق بس.")
 const n=Notification.permission
 "granted"===n?(e.textContent="✅ الإشعارات مفعّلة — هتوصلك التذكيرات في وقتها.",t.style.opacity=".85"):e.textContent="denied"===n?"الإشعارات مرفوضة من إعدادات المتصفح — تقدر تسمح بها من إعدادات الموقع.":"لتلقي التذكيرات، اسمح للمتصفح بإرسال الإشعارات."}Array.isArray(E)||(E=s.map(t=>({name:t,lessons:[]}))),["HTML","CSS","JavaScript","Python","C++"].forEach(t=>{E.some(e=>e.name===t)||E.push({name:t,lessons:[]})}),E=E.filter(t=>t&&t.name).map(t=>({name:t.name,lessons:Array.isArray(t.lessons)?t.lessons:[]}))
-const K=["home","stopwatch","ai","subjects","scheduled","skipped","stats","goals","schedule","music","youtube","achievements","reminders","flashcards","weights","leaderboard","settings"]
+const K=["home","stopwatch","ai","subjects","scheduled","skipped","stats","goals","schedule","music","youtube","achievements","reminders","flashcards","terms","weights","leaderboard","settings"]
 function switchTab(t){if(!K.includes(t))return
 document.querySelectorAll(".page").forEach(t=>t.classList.remove("active")),document.querySelectorAll(".bnav-item").forEach(t=>t.classList.remove("active"))
 const e=o("page-"+t)
 e&&e.classList.add("active")
 const n=o("bnav-"+t)
 n&&n.classList.add("active")
-try{localStorage.setItem("genius_last_tab",t)}catch(t){}"ai"===t&&Ba(),"stopwatch"===t&&swRender(),"subjects"===t&&(Rt(),ee("subj")),"scheduled"===t&&It(),"skipped"===t&&Et(),"stats"===t&&ae(),"achievements"===t&&Ts(),"goals"===t&&(de(),he()),"schedule"===t&&ye(),"reminders"===t&&(we(),W()),"flashcards"===t&&mo(),"weights"===t&&wo(),"leaderboard"===t&&sa(),"youtube"===t&&Lo(),"settings"===t&&(Os(),Xs(),Sa()),n&&Z(n),window.scrollTo({top:0,behavior:"smooth"}),X()}function J(){switchTab("home"),zs(),Ps()}function Z(t){const e=o("bottomNav")
+try{localStorage.setItem("genius_last_tab",t)}catch(t){}"ai"===t&&Ba(),"stopwatch"===t&&swRender(),"subjects"===t&&(Rt(),ee("subj")),"scheduled"===t&&It(),"skipped"===t&&Et(),"stats"===t&&ae(),"achievements"===t&&Ts(),"goals"===t&&(de(),he()),"schedule"===t&&ye(),"reminders"===t&&(we(),W()),"flashcards"===t&&mo(),"terms"===t&&cgRender(),"weights"===t&&wo(),"leaderboard"===t&&sa(),"youtube"===t&&Lo(),"settings"===t&&(Os(),Xs(),Sa()),n&&Z(n),window.scrollTo({top:0,behavior:"smooth"}),X()}function J(){switchTab("home"),zs(),Ps()}function Z(t){const e=o("bottomNav")
 if(!e||!t)return
 if(e.scrollWidth<=e.clientWidth+4)return
 const n=e.getBoundingClientRect(),s=t.getBoundingClientRect()
@@ -1374,5 +1453,257 @@ document.addEventListener("visibilitychange",function(){"visible"===document.vis
 window.addEventListener("pageshow",swRender)
 window.addEventListener("focus",swRender)}
 swInit()
+
+/* ══════════ DAILY AI CARDS · مصطلحات ══════════ */
+const CG_KEY="genius_cards_v1"
+let cgBusy=false,cgErr="",cgAsking=false,cgLastAsked=null
+function cgState(){
+const raw=a(CG_KEY,{})||{}
+const cards=Array.isArray(raw.cards)?raw.cards.filter(function(x){return x&&typeof x.term==="string"&&x.term&&typeof x.definition==="string"&&x.definition}):[]
+return{points:Math.max(0,parseInt(raw.points,10)||0),days:raw.days&&typeof raw.days==="object"?raw.days:{},cards:cards,dismissed:typeof raw.dismissed==="string"?raw.dismissed:""}
+}
+function cgSave(st){i(CG_KEY,st)}
+function cgForDay(st,day){const t=day||c();for(let k=0;k<st.cards.length;k++)if(st.cards[k].date===t)return st.cards[k];return null}
+async function cgFetch(term){
+const st=cgState()
+const body={avoid:st.cards.slice(-20).map(function(x){return x.term}).filter(Boolean)}
+if(term)body.term=term
+const ac="undefined"!=typeof AbortController?new AbortController:null
+const to=setTimeout(function(){try{ac&&ac.abort()}catch(e){}},PX_TIMEOUT)
+let r
+try{r=await fetch(PX+"card",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ac?ac.signal:void 0})}
+catch(e){throw Ra(e&&"AbortError"===e.name?"السيرفر اتأخر في الرد. جرّب تاني.":"مفيش اتصال بالسيرفر. اتأكد من الإنترنت وجرّب تاني.")}
+finally{clearTimeout(to)}
+let txt=""
+try{txt=await r.text()}catch(e){}
+if(!r.ok)throw Ra(Gx(r.status,txt))
+let j
+try{j=JSON.parse(txt)}catch(e){throw Ra("رد غير مفهوم من السيرفر. جرّب تاني.")}
+const k=j&&j.card
+if(!k||!k.term||!k.definition)throw Ra("السيرفر رجع كارت فاضي. جرّب تاني.")
+return{term:String(k.term).slice(0,140),definition:String(k.definition).slice(0,1000),question:String(k.question||"").slice(0,320),answer:String(k.answer||"").slice(0,700),subject:String(k.subject||"").slice(0,40)}
+}
+async function cgEnsureDaily(){
+const st=cgState()
+if(cgForDay(st)||cgBusy)return
+cgBusy=true;cgErr="";cgRenderDaily()
+try{
+const card=await cgFetch("")
+const s2=cgState()
+card.date=c();card.ts=Date.now();card.src="daily"
+s2.cards.push(card)
+if(!s2.days[card.date]){s2.days[card.date]=true;s2.points=(s2.points||0)+1}
+if(s2.cards.length>300)s2.cards=s2.cards.slice(-300)
+cgSave(s2)
+}catch(e){cgErr=(e&&e.aiMessage)||"مش قادر أجيب كارت دلوقتي."}
+cgBusy=false;cgRenderDaily();cgRender()
+}
+function cgCardHTML(card,opts){
+opts=opts||{}
+const q=card.question?'<details class=cg-q><summary>سؤال سريع</summary><div class=cg-a>'+u(card.question)+(card.answer?'<br><br>✅ '+u(card.answer):"")+'</div></details>':""
+const right=opts.daily?'<button class=cg-x onclick="cgDismiss()" aria-label="إخفاء">✕</button>':(card.date?'<span class=cg-hdate>'+u(d(card.date))+'</span>':"")
+const foot=opts.daily?'<span class=cg-pt>+1 نقطة النهارده</span><button class="btn btn-sm bg" onclick="switchTab(\'terms\')">كل الكروت</button>':'<span class=cg-pt>'+(card.src==="ask"?"كارت مطلوب":"كارت اليوم")+'</span>'
+return '<div class="er cg-card"><div class=cg-top><span class=cg-subj>'+u(card.subject||"علوم")+'</span>'+right+'</div><div class=cg-term>'+u(card.term)+'</div><div class=cg-def>'+u(card.definition)+'</div>'+q+'<div class=cg-foot>'+foot+'</div></div>'
+}
+function cgHistHTML(x){
+const q=x.question?'<div class=cg-q2>❓ '+u(x.question)+'</div>':""
+const a=x.answer?'<div class=cg-a2>✅ '+u(x.answer)+'</div>':""
+return '<details class=cg-hist><summary><span class=cg-subj>'+u(x.subject||"علوم")+'</span><span class=cg-hterm>'+u(x.term)+'</span><span class=cg-hdate>'+u(d(x.date))+'</span></summary><div class=cg-def>'+u(x.definition)+'</div>'+q+a+'</details>'
+}
+function cgRenderDaily(){
+const box=o("cardDaily")
+if(!box)return
+const st=cgState(),today=c(),card=cgForDay(st,today)
+if(card&&st.dismissed===today){box.innerHTML="";return}
+if(card){box.innerHTML=cgCardHTML(card,{daily:true});return}
+if(cgBusy){box.innerHTML='<div class="er cg-card cg-load"><div class=cg-top><span class=cg-subj>كارت النهارده</span></div><div class=cg-term>بجهز كارت النهارده…</div><div class=cg-def>الذكاء الاصطناعي بيكتبه دلوقتي، ثانية واحدة.</div></div>';return}
+if(cgErr){box.innerHTML='<div class="er cg-card"><div class=cg-top><span class=cg-subj>كارت النهارده</span></div><div class=cg-term>مش قادر أجيب كارت النهارده</div><div class=cg-def>'+u(cgErr)+'</div><div class=cg-foot><button class="btn btn-sm" onclick="cgRetry()">جرّب تاني</button></div></div>';return}
+box.innerHTML=""
+}
+function cgRetry(){cgErr="";cgEnsureDaily()}
+function cgDismiss(){const st=cgState();st.dismissed=c();cgSave(st);cgRenderDaily()}
+function cgRender(){
+const st=cgState()
+const pt=o("cgPoints");if(pt)pt.textContent=st.points
+const cnt=o("cgCount");if(cnt)cnt.textContent=st.cards.length?"("+st.cards.length+")":""
+const todayBox=o("cgToday")
+if(todayBox){const card=cgForDay(st);todayBox.innerHTML=card?cgCardHTML(card,{}):(cgBusy?'<div class="er cg-card cg-load"><div class=cg-term>بجهز كارت النهارده…</div></div>':"")}
+const res=o("cgResult")
+if(res)res.innerHTML=cgLastAsked?cgCardHTML(cgLastAsked,{}):""
+const hist=o("cgHistory"),empty=o("cgEmpty")
+const list=st.cards.slice().reverse()
+if(hist)hist.innerHTML=list.map(cgHistHTML).join("")
+if(empty)empty.style.display=list.length?"none":""
+}
+async function cgAsk(){
+if(cgAsking)return
+const inp=o("cgAskInput"),msg=o("cgAskMsg"),btn=o("cgAskBtn")
+const term=(inp&&inp.value||"").trim()
+if(!term){z("اكتب المصطلح الأول","error");return}
+if(term.length>80){z("المصطلح طويل أوي — اختصره","error");return}
+cgAsking=true
+if(btn){btn.disabled=true;btn.textContent="بجهز…"}
+if(msg)msg.textContent="بجيب كارت عن «"+term+"»…"
+try{
+const card=await cgFetch(term)
+const s2=cgState()
+card.date=c();card.ts=Date.now();card.src="ask"
+s2.cards.push(card)
+if(s2.cards.length>300)s2.cards=s2.cards.slice(-300)
+cgSave(s2)
+cgLastAsked=card
+if(inp)inp.value=""
+if(msg)msg.textContent=""
+z("جاهز: "+card.term)
+cgRender();cgRenderDaily()
+}catch(e){
+const m=(e&&e.aiMessage)||"مش قادر أجيب الكارت."
+if(msg)msg.textContent=m
+z(m,"error")
+}
+cgAsking=false
+if(btn){btn.disabled=false;btn.textContent="اعمل كارت"}
+}
+
+/* ══════════ ONBOARDING · مسارك وموادك ══════════ */
+const CG_PROFILE_KEY="genius_profile_v1"
+const CG_SETS={
+"adabi":["اللغة العربية","اللغة الإنجليزية","اللغة الثانية","التاريخ","الجغرافيا","الفلسفة والمنطق","علم النفس والاجتماع"],
+"elmi-olom":["اللغة العربية","اللغة الإنجليزية","اللغة الثانية","الأحياء","الكيمياء","الفيزياء","الجيولوجيا وعلوم البيئة"],
+"elmi-riyada":["اللغة العربية","اللغة الإنجليزية","اللغة الثانية","الرياضيات البحتة","الرياضيات التطبيقية","الفيزياء","الكيمياء"]}
+const CG_UNI=["هندسة","طب","صيدلة","علوم","حاسبات ومعلومات","تجارة","حقوق","آداب","تربية","زراعة","تمريض","إعلام"]
+const CG_UNI_SETS={
+"هندسة":["رياضيات هندسية","ميكانيكا","فيزياء","كيمياء","رسم هندسي","برمجة"],
+"طب":["تشريح","فسيولوجيا","كيمياء حيوية","هستولوجيا","علم الأجنة","صحة عامة"],
+"صيدلة":["كيمياء عضوية","كيمياء تحليلية","صيدلانيات","علم الأدوية","نبات طبي"],
+"علوم":["رياضيات","فيزياء","كيمياء","أحياء","جيولوجيا"],
+"حاسبات ومعلومات":["برمجة","هياكل بيانات","رياضيات متقطعة","قواعد بيانات","شبكات"],
+"تجارة":["محاسبة","إدارة أعمال","اقتصاد","إحصاء","قانون تجاري"],
+"حقوق":["قانون مدني","قانون جنائي","قانون دستوري","قانون إداري","الشريعة الإسلامية"],
+"آداب":["اللغة العربية","اللغة الإنجليزية","التاريخ","الجغرافيا","الفلسفة"],
+"تربية":["علم النفس التربوي","المناهج وطرق التدريس","التربية الخاصة","التقويم والقياس"],
+"زراعة":["الإنتاج النباتي","الإنتاج الحيواني","علوم التربة","الكيمياء الزراعية"],
+"تمريض":["تشريح","فسيولوجيا","تمريض باطني وجراحي","صحة عامة","تمريض نفسي"],
+"إعلام":["الإعلام الإخباري","الصحافة","الإذاعة والتلفزيون","العلاقات العامة"]}
+let cgWizStep=1,cgWizSel=[],cgWizOn={},cgWizPath="",cgWizFaculty="",cgWizLabel=""
+function cgProf(){const p=a(CG_PROFILE_KEY,{})||{};return{path:typeof p.path==="string"?p.path:"",faculty:typeof p.faculty==="string"?p.faculty:"",label:typeof p.label==="string"?p.label:"",done:!!p.done,ts:+p.ts||0}}
+function cgProfSave(p){i(CG_PROFILE_KEY,p)}
+function cgProfLine(){
+const el=o("cgProfLine")
+if(!el)return
+const p=cgProf()
+el.textContent=p.done&&p.label?"مسارك الحالي: "+p.label:"لسه مختارتش مسارك — اختار وهضيف موادك تلقائيًا."
+}
+function cgNorm(t){return String(t||"").replace(/[\s\u0640]/g,"").replace(/[\u0623\u0625\u0622]/g,"\u0627").replace(/\u0629/g,"\u0647").replace(/\u0649/g,"\u064a")}
+function cgHave(name){return E.some(function(x){if(!x||!x.name)return false;const a=cgNorm(x.name),b=cgNorm(name);return a===b||a.indexOf(b)===0||b.indexOf(a)===0})}
+function cgWizOpen(){
+const w=o("cgWiz")
+if(!w)return
+cgWizStep=1;cgWizSel=[];cgWizOn={};cgWizPath="";cgWizFaculty="";cgWizLabel=""
+w.classList.add("open");w.setAttribute("aria-hidden","false")
+try{document.body.style.overflow="hidden"}catch(e){}
+cgWizRender()
+}
+function cgWizClose(mark){
+const w=o("cgWiz")
+if(w){w.classList.remove("open");w.setAttribute("aria-hidden","true")}
+try{document.body.style.overflow=""}catch(e){}
+if(mark){const p=cgProf();p.done=true;p.ts=Date.now();if(!p.label)p.label="تم التخطي";cgProfSave(p);cgProfLine()}
+}
+function cgWizChoosePath(kind){
+if(kind==="adabi"){cgWizPath="adabi";cgWizLabel="أدبي";cgWizStep=3;cgWizSetSubjects(CG_SETS.adabi);return}
+if(kind==="elmi"){cgWizStep=2;cgWizRender();return}
+if(kind==="uni"){cgWizStep=4;cgWizRender();return}
+}
+function cgWizChooseSci(kind){
+cgWizPath=kind==="olom"?"elmi-olom":"elmi-riyada"
+cgWizLabel=kind==="olom"?"علمي علوم":"علمي رياضة"
+cgWizStep=3;cgWizSetSubjects(CG_SETS[cgWizPath])
+}
+function cgWizChooseFaculty(f){
+cgWizFaculty=f;cgWizPath="uni";cgWizLabel="جامعة — "+f
+cgWizStep=3;cgWizSetSubjects(CG_UNI_SETS[f]||[])
+}
+function cgWizSetSubjects(list){
+cgWizSel=list.slice();cgWizOn={}
+cgWizSel.forEach(function(nm){cgWizOn[nm]=true})
+cgWizRender()
+}
+function cgWizToggle(i){
+const nm=cgWizSel[i]
+if(!nm)return
+cgWizOn[nm]=!cgWizOn[nm]
+cgWizRender()
+}
+function cgWizAddCustom(){
+const inp=o("cgWizNew")
+const v=(inp&&inp.value||"").trim()
+if(!v)return
+if(cgWizSel.indexOf(v)<0)cgWizSel.push(v)
+cgWizOn[v]=true
+if(inp)inp.value=""
+cgWizRender()
+}
+function cgWizApply(){
+const picked=cgWizSel.filter(function(nm){return cgWizOn[nm]})
+let added=0
+picked.forEach(function(nm){
+const name=String(nm||"").trim()
+if(!name)return
+if(cgHave(name))return
+E.push({name:name,lessons:[]});added++
+})
+if(added){N();Rt()}
+const p=cgProf();p.path=cgWizPath;p.faculty=cgWizFaculty;p.label=cgWizLabel;p.done=true;p.ts=Date.now();cgProfSave(p)
+cgWizClose(false);cgProfLine()
+z(added?("اتضافت "+added+" مادة لموادك"):"المواد دي عندك بالفعل",added?"success":"error")
+if(added)switchTab("subjects")
+}
+function cgWizRender(){
+const w=o("cgWizBody"),t=o("cgWizTitle")
+if(!w||!t)return
+const have={}
+cgWizSel.forEach(function(nm){have[nm]=cgHave(nm)})
+if(cgWizStep===1){
+t.textContent="انت في أنهي مسار؟"
+w.innerHTML='<button class=cg-opt onclick="cgWizChoosePath(\'adabi\')"><span class=cg-opt-ico>📖</span><span class=cg-opt-txt>أدبي<small>تاريخ، جغرافيا، فلسفة، علم نفس</small></span></button>'+
+'<button class=cg-opt onclick="cgWizChoosePath(\'elmi\')"><span class=cg-opt-ico>🔬</span><span class=cg-opt-txt>علمي<small>علوم أو رياضة</small></span></button>'+
+'<button class=cg-opt onclick="cgWizChoosePath(\'uni\')"><span class=cg-opt-ico>🎓</span><span class=cg-opt-txt>جامعة<small>اختار كليتك ونجيب موادها</small></span></button>'+
+'<div class=cg-wiz-note>هنضيف موادك في قسم «مادة» أوتوماتيك، ومش هيكرر حاجة عندك. تقدر تخطي وتعمله بعدين من الإعدادات.</div>'+
+'<div class=cg-wiz-actions><button class="btn bg" onclick="cgWizClose(true)">بعدين</button></div>'
+return
+}
+if(cgWizStep===2){
+t.textContent="علمي إيه؟"
+w.innerHTML='<button class=cg-opt onclick="cgWizChooseSci(\'olom\')"><span class=cg-opt-ico>🧬</span><span class=cg-opt-txt>علمي علوم<small>أحياء، كيمياء، فيزياء، جيولوجيا</small></span></button>'+
+'<button class=cg-opt onclick="cgWizChooseSci(\'riyada\')"><span class=cg-opt-ico>📐</span><span class=cg-opt-txt>علمي رياضة<small>رياضة بحتة وتطبيقية، فيزياء، كيمياء</small></span></button>'+
+'<div class=cg-wiz-actions><button class="btn bg" onclick="cgWizStep=1;cgWizRender()">رجوع</button></div>'
+return
+}
+if(cgWizStep===4){
+t.textContent="كلية إيه؟"
+w.innerHTML=CG_UNI.map(function(f){return '<button class=cg-opt onclick="cgWizChooseFaculty(\''+f+'\')"><span class=cg-opt-ico>🏛️</span><span class=cg-opt-txt>'+u(f)+'</span></button>'}).join("")+
+'<div class=cg-wiz-actions><button class="btn bg" onclick="cgWizStep=1;cgWizRender()">رجوع</button></div>'
+return
+}
+t.textContent="المواد اللي هتتضاف"
+const rows=cgWizSel.map(function(nm,i){
+if(have[nm])return '<div class="cg-srow has"><span class=cg-box>✓</span><span class=cg-sname>'+u(nm)+'</span><span class=cg-shave>موجودة</span></div>'
+const on=!!cgWizOn[nm]
+return '<div class="cg-srow'+(on?" on":"")+'" onclick="cgWizToggle('+i+')"><span class=cg-box>'+(on?"✓":"")+'</span><span class=cg-sname>'+u(nm)+'</span></div>'
+}).join("")
+w.innerHTML='<div class="s"><input id=cgWizNew placeholder="ضيف مادة تانية…" maxlength=40 onkeydown="if(event.key===\'Enter\'){event.preventDefault();cgWizAddCustom()}"><button class=btn onclick="cgWizAddCustom()">ضيف</button></div>'+
+rows+
+'<div class=cg-wiz-actions><button class=btn onclick="cgWizApply()">ضيف المواد</button><button class="btn bg" onclick="cgWizStep=1;cgWizRender()">رجوع</button></div>'+
+'<div class=cg-wiz-note>دوس على أي مادة عشان تشيلها أو ترجعها.</div>'
+}
+function cgInit(){
+try{const wz=o("cgWiz");if(wz&&wz.parentNode!==document.body)document.body.appendChild(wz)}catch(e){}
+cgRender();cgRenderDaily();cgProfLine()
+const st=cgState()
+if(!cgForDay(st))cgEnsureDaily()
+if(!cgProf().done)setTimeout(function(){const w=o("cgWiz");if(w&&!w.classList.contains("open"))cgWizOpen()},1400)
+}
+cgInit()
 </script></body>
 </html>
