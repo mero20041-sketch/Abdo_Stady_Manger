@@ -413,8 +413,10 @@ onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();docum
 <div class=sw-time id=swDisplay><span id=swMain>00:00</span><span class=sw-cs id=swCs>.00</span></div>
 <div class=sw-state id=swState>جاهز</div>
 </div>
-<div class=d style=margin-top:18px>
-<button class=btn id=swStartBtn onclick=swToggle()>▶ ابدأ</button>
+<div class=d style="margin-top:18px">
+<button class=btn id=swStartBtn onclick=swToggle() style="flex:1 1 100%;max-width:none">▶ ابدأ</button>
+</div>
+<div class=d style=margin-top:8px>
 <button class="btn bg" id=swLapBtn onclick=swLap()>🚩 لفة</button>
 <button class="btn bg" onclick=swReset()>↺ تصفير</button>
 </div>
