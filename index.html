@@ -779,8 +779,14 @@ e&&e.setAttribute("aria-checked",Me.keepAfter?"true":"false")
 const n=o("fadeSelect")
 n&&(n.value=String(Me.fadeSec))}function ln(){Me.linkSession=!Me.linkSession,cn(),In(),z(Me.linkSession?"⏱️ الصوت مربوط بالجلسة":"الصوت مش مربوط بالجلسة")}function rn(){Me.keepAfter=!Me.keepAfter,cn(),In(),z(Me.keepAfter?"🎧 الصوت هيكمل بعد الجلسة":"🌙 الصوت هيقفل مع نهاية الجلسة")}function un(t){const e=parseInt(t,10)
 Me.fadeSec=[2,5,10,20].indexOf(e)>=0?e:5,cn(),In()}let dn=null
-function fn(){let t=a(je.presets,null)
-return Array.isArray(t)||(t=[{id:"p_deep",name:"تركيز عميق",builtin:!0,setup:{master:.45,band:"alpha",fadeSec:5,layers:{rain:{vol:.85,mute:!1,on:!0},binaural:{vol:.55,mute:!1,on:!0}}}},{id:"p_fire",name:"مطر ودفء",builtin:!0,setup:{master:.42,band:"alpha",fadeSec:10,layers:{rain:{vol:.7,mute:!1,on:!0},fire:{vol:.55,mute:!1,on:!0}}}},{id:"p_night",name:"ليل هادي",builtin:!0,setup:{master:.4,band:"theta",fadeSec:10,layers:{night:{vol:.7,mute:!1,on:!0},wind:{vol:.45,mute:!1,on:!0}}}},{id:"p_sea",name:"بحر واسترخاء",builtin:!0,setup:{master:.42,band:"theta",fadeSec:10,layers:{ocean:{vol:.8,mute:!1,on:!0},river:{vol:.3,mute:!1,on:!0}}}}],i(je.presets,t)),dn=t,t}function mn(t){const e=t.setup||{},n=[]
+function fn(){const B=[{id:"p_deep",name:"تركيز عميق",builtin:!0,setup:{master:.45,band:"alpha",fadeSec:5,layers:{rain:{vol:.85,mute:!1,on:!0},binaural:{vol:.55,mute:!1,on:!0}}}},{id:"p_fire",name:"مطر ودفء",builtin:!0,setup:{master:.42,band:"alpha",fadeSec:10,layers:{rain:{vol:.7,mute:!1,on:!0},fire:{vol:.55,mute:!1,on:!0}}}},{id:"p_night",name:"ليل هادي",builtin:!0,setup:{master:.4,band:"theta",fadeSec:10,layers:{night:{vol:.7,mute:!1,on:!0},wind:{vol:.45,mute:!1,on:!0}}}},{id:"p_sea",name:"بحر واسترخاء",builtin:!0,setup:{master:.42,band:"theta",fadeSec:10,layers:{ocean:{vol:.8,mute:!1,on:!0},river:{vol:.3,mute:!1,on:!0}}}}]
+let t=a(je.presets,null),ch=0
+Array.isArray(t)||(t=[],ch=1)
+const hv={}
+t.forEach(function(p){hv[p.id]=1})
+B.forEach(function(p){hv[p.id]||(t.push(p),ch=1)})
+ch&&i(je.presets,t),dn=t
+return t}function mn(t){const e=t.setup||{},n=[]
 return Le.forEach(function(t){const s=e.layers&&e.layers[t.id]
 s&&s.on&&n.push(t.name)}),(n.length?n.join(" + "):"مفيش طبقات")+" · "+Math.round(100*(null==e.master?.5:e.master))+"%"}function pn(){const t=o("presetList")
 t&&dn&&(dn.length?t.innerHTML=dn.map(function(t){return'<div class="preset-row"><button class="preset-load" onclick="yn(\''+t.id+'\')"><span class="preset-name">'+u(t.name)+'</span><span class="preset-meta">'+u(mn(t))+'</span></button><button class="icon-btn" onclick="yn(\''+t.id+'\')" title="تحميل" aria-label="تحميل '+u(t.name)+'">▶</button><button class="icon-btn danger" onclick="bn(\''+t.id+'\')" title="حذف" aria-label="حذف '+u(t.name)+'">✕</button></div>'}).join(""):t.innerHTML='<div class="tiny muted">لسه مفيش إعدادات محفوظة — ظبط المكسر وبعدين احفظه باسم.</div>')}function hn(){const t=o("presetName"),e=t?t.value.trim():""
