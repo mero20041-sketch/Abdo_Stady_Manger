@@ -138,6 +138,57 @@
 .cg-wiz-actions .btn{flex:1}
 </style>
 </style>
+<style id=enStyle>
+/* ══ ENGLISH DAILY DRILL ══ */
+.en-ltr{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+.en-step{border:1px solid var(--aj);border-radius:var(--at);padding:16px;background:var(--av);margin-bottom:14px;box-shadow:var(--al);transition:border-color .2s var(--au)}
+.en-step.done{border-color:color-mix(in srgb,var(--af) 45%,transparent)}
+.en-step-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.en-step-ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--aw);font-size:17px;flex:none;line-height:1}
+.en-step-title{font-weight:800;font-size:15px;line-height:1.35}
+.en-step-sub{font-size:12px;color:var(--ao);margin-top:2px;line-height:1.45}
+.en-check{margin-inline-start:auto;width:34px;height:34px;min-height:34px;border-radius:50%;border:1.5px solid var(--aj);background:transparent;color:var(--ao);display:grid;place-items:center;cursor:pointer;flex:none;font-size:15px;padding:0;font-family:inherit;transition:.16s var(--au)}
+.en-check.on{background:var(--af);border-color:var(--af);color:var(--ac)}
+.en-sentence{font-size:16.5px;line-height:1.65;padding:12px 14px;border-radius:var(--bb);background:var(--bd);border:1px solid var(--aj);margin-bottom:12px}
+.en-prompt{font-size:15px;line-height:1.7;padding:12px 14px;border-radius:var(--bb);background:var(--bd);border:1px solid var(--aj);margin-bottom:12px}
+.en-tools{display:flex;gap:8px;flex-wrap:wrap}
+.en-mini{min-height:40px;padding:0 13px;border-radius:var(--ah);border:1px solid var(--aj);background:var(--av);color:var(--as);font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.16s var(--au)}
+.en-mini:hover{border-color:color-mix(in srgb,var(--as) 22%,transparent)}
+.en-mini.on{background:var(--aw);border-color:color-mix(in srgb,var(--af) 55%,transparent);color:var(--af)}
+.en-clock{font-family:var(--bc);font-size:34px;font-weight:700;letter-spacing:0;text-align:center;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.en-clock.run{color:var(--af)}
+.en-tbar{height:8px;border-radius:var(--ah);background:var(--aq);overflow:hidden;margin-bottom:12px}
+.en-tbar>i{display:block;height:100%;width:0;background:var(--af);transition:width .35s linear}
+.en-w{display:block;width:100%;min-height:62px;padding:11px 13px;border-radius:var(--bb);border:1px solid var(--aj);background:var(--bd);color:var(--as);font:inherit;font-size:14.5px;line-height:1.6;resize:vertical;direction:ltr;text-align:left}
+.en-w:focus{outline:none;border-color:color-mix(in srgb,var(--af) 60%,transparent)}
+.en-wq{font-size:13px;font-weight:700;margin-bottom:6px;direction:ltr;text-align:left;unicode-bidi:isolate}
+.en-wl{font-size:11.5px;color:var(--ao);margin:5px 2px 14px;display:flex;justify-content:space-between;gap:8px}
+.en-word{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--aj);border-radius:var(--bb);background:var(--bd);margin-bottom:8px;cursor:pointer;transition:.16s var(--au)}
+.en-word.on{border-color:color-mix(in srgb,var(--af) 55%,transparent);background:var(--aw)}
+.en-word b{font-size:15px;direction:ltr}
+.en-word span{font-size:12.5px;color:var(--ao)}
+.en-spk{margin-inline-start:auto;width:36px;height:36px;min-height:36px;border-radius:50%;border:1px solid var(--aj);background:var(--av);color:var(--as);cursor:pointer;font-size:15px;flex:none;padding:0;display:grid;place-items:center}
+.en-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.en-theme{font-weight:800;font-size:15px}
+.en-week{display:flex;gap:6px;margin-top:14px}
+.en-dot{flex:1;height:36px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--aq);color:var(--ao);border:1px solid transparent}
+.en-dot.on{background:var(--aw);color:var(--af);border-color:color-mix(in srgb,var(--af) 40%,transparent)}
+.en-dot.today{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--af) 60%,transparent)}
+.en-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.en-stat{background:var(--bd);border:1px solid var(--aj);border-radius:var(--bb);padding:10px 6px;text-align:center}
+.en-stat b{display:block;font-size:20px;font-weight:900;line-height:1.3}
+.en-stat span{font-size:11.5px;color:var(--ao)}
+.en-home-card{border:1px solid var(--aj);border-radius:var(--at);padding:16px;background:var(--av);box-shadow:var(--al);margin-bottom:14px}
+.en-home-row{display:flex;align-items:center;gap:12px}
+.en-home-t{font-weight:800;font-size:15px}
+.en-home-s{font-size:12px;color:var(--ao);margin-top:3px}
+.en-home-b{margin-inline-start:auto;min-height:40px;padding:0 16px;border-radius:var(--ah);border:none;background:var(--af);color:var(--ac);font:inherit;font-size:13px;font-weight:800;cursor:pointer;flex:none}
+.en-rec-box{margin-top:10px}
+.en-audio{width:100%;margin-top:8px}
+.en-num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+@media(max-width:420px){.en-clock{font-size:30px}.en-stat b{font-size:18px}}
+
+</style>
 </head>
 <body class=theme-dark><!-- ═══ HEADER ═══ -->
 <header class=ad><div class=ee>
@@ -157,6 +208,7 @@
 <div style=min-width:0><h1>أهلاً بعودتك 👋</h1><div class=page-sub id=homeDate>—</div></div>
 <div class=ea></div><button class=es onclick="switchTab('subjects')" style=cursor:pointer>📚 ابدأ جلسة</button></div>
 <div id=cardDaily></div>
+<div id=enHomeCard></div>
 <!-- TIMER -->
 <div class="er bb"><div class=z role=tablist aria-label="مدة الجلسة">
 <button class="cl active" onclick=et(25,this)>📚 25د</button><button class=cl onclick=et(5,this)>☕ 5د</button><button class=cl onclick=et(15,this)>🛌 15د</button><button class=cl onclick=et(45,this)>🔥 45د</button><button class=cl onclick=et(60,this)>⚡ ساعة</button></div>
@@ -513,9 +565,31 @@ onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();docum
 <div id=cgCleanBody class=cg-wiz-body></div>
 </div>
 </div>
+<!-- ═══════════════ ENGLISH DAILY DRILL ═══════════════ -->
+<div id=page-english class=page>
+<div class=page-head>
+<div class=ea><h1>تدريب الإنجليزي</h1><div class=page-sub>5 دقايق كل يوم: ترديد، كلام، كتابة — من غير تسجيل دخول</div></div>
+<span class=es title="أيام متتالية">🔥 <span id=enStreak>0</span></span>
+</div>
+<div class=er>
+<div class=en-top>
+<div class=en-theme id=enTheme>النهارده</div>
+<div style="flex:1 1 140px;min-width:120px"><div class=progress-wrap><div class=progress-fill id=enBar style=width:0%></div></div></div>
+<div class="tiny muted" id=enProgLabel style=font-weight:700>0 / 5</div>
+</div>
+<div id=enWeek class=en-week></div>
+</div>
+<div id=enSteps></div>
+<div class=er>
+<div class=aj style=margin-bottom:12px><span class=ico>📈</span>تقدمك</div>
+<div class=en-stats id=enStats></div>
+<div class="tiny muted" id=enDoneNote style=margin-top:2px></div>
+</div>
+</div>
+
 </main>
 <!-- ═══ BOTTOM NAV ═══ -->
-<nav class=ae id=bottomNav aria-label=التنقل><div class="bnav-item active" id=bnav-home onclick="switchTab('home')"><span class=bnav-icon>🏠</span><span class=bnav-label>الرئيسية</span></div><div class=bnav-item id=bnav-stopwatch onclick="switchTab('stopwatch')"><span class=bnav-icon>⏱️</span><span class=bnav-label>عدّاد</span></div><div class=bnav-item id=bnav-ai onclick="switchTab('ai')"><span class=bnav-icon>🤖</span><span class=bnav-label>المساعد</span></div><div class=bnav-item id=bnav-subjects onclick="switchTab('subjects')"><span class=bnav-icon>📚</span><span class=bnav-label>مادة</span></div><div class=bnav-item id=bnav-scheduled onclick="switchTab('scheduled')"><span class=bnav-icon>📅</span><span class=bnav-label>مجدول</span></div><div class=bnav-item id=bnav-skipped onclick="switchTab('skipped')"><span class=bnav-icon>🚫</span><span class=bnav-label>لن تُدرس</span></div><div class=bnav-item id=bnav-stats onclick="switchTab('stats')"><span class=bnav-icon>📊</span><span class=bnav-label>إحصائيات</span></div><div class=bnav-item id=bnav-goals onclick="switchTab('goals')"><span class=bnav-icon>🎯</span><span class=bnav-label>الأهداف</span></div><div class=bnav-item id=bnav-schedule onclick="switchTab('schedule')"><span class=bnav-icon>🗓️</span><span class=bnav-label>الجدول</span></div><div class=bnav-item id=bnav-music onclick="switchTab('music')"><span class=bnav-icon>🎵</span><span class=bnav-label>موسيقى</span></div><div class=bnav-item id=bnav-youtube onclick="switchTab('youtube')"><span class=bnav-icon>▶️</span><span class=bnav-label>يوتيوب</span></div><div class=bnav-item id=bnav-achievements onclick="switchTab('achievements')"><span class=bnav-icon>🏆</span><span class=bnav-label>الإنجازات</span></div><div class=bnav-item id=bnav-reminders onclick="switchTab('reminders')"><span class=bnav-icon>🔔</span><span class=bnav-label>تذكيرات</span></div><div class=bnav-item id=bnav-flashcards onclick="switchTab('flashcards')"><span class=bnav-icon>🃏</span><span class=bnav-label>بطاقات</span></div><div class=bnav-item id=bnav-terms onclick="switchTab('terms')"><span class=bnav-icon>🧠</span><span class=bnav-label>مصطلحات</span></div><div class=bnav-item id=bnav-weights onclick="switchTab('weights')"><span class=bnav-icon>⚖️</span><span class=bnav-label>موازين</span></div><div class=bnav-item id=bnav-leaderboard onclick="switchTab('leaderboard')"><span class=bnav-icon>🥇</span><span class=bnav-label>ترتيب</span></div><div class=bnav-item id=bnav-settings onclick="switchTab('settings')"><span class=bnav-icon>⚙️</span><span class=bnav-label>الإعدادات</span></div></nav>
+<nav class=ae id=bottomNav aria-label=التنقل><div class="bnav-item active" id=bnav-home onclick="switchTab('home')"><span class=bnav-icon>🏠</span><span class=bnav-label>الرئيسية</span></div><div class=bnav-item id=bnav-stopwatch onclick="switchTab('stopwatch')"><span class=bnav-icon>⏱️</span><span class=bnav-label>عدّاد</span></div><div class=bnav-item id=bnav-ai onclick="switchTab('ai')"><span class=bnav-icon>🤖</span><span class=bnav-label>المساعد</span></div><div class=bnav-item id=bnav-subjects onclick="switchTab('subjects')"><span class=bnav-icon>📚</span><span class=bnav-label>مادة</span></div><div class=bnav-item id=bnav-scheduled onclick="switchTab('scheduled')"><span class=bnav-icon>📅</span><span class=bnav-label>مجدول</span></div><div class=bnav-item id=bnav-skipped onclick="switchTab('skipped')"><span class=bnav-icon>🚫</span><span class=bnav-label>لن تُدرس</span></div><div class=bnav-item id=bnav-stats onclick="switchTab('stats')"><span class=bnav-icon>📊</span><span class=bnav-label>إحصائيات</span></div><div class=bnav-item id=bnav-goals onclick="switchTab('goals')"><span class=bnav-icon>🎯</span><span class=bnav-label>الأهداف</span></div><div class=bnav-item id=bnav-schedule onclick="switchTab('schedule')"><span class=bnav-icon>🗓️</span><span class=bnav-label>الجدول</span></div><div class=bnav-item id=bnav-music onclick="switchTab('music')"><span class=bnav-icon>🎵</span><span class=bnav-label>موسيقى</span></div><div class=bnav-item id=bnav-youtube onclick="switchTab('youtube')"><span class=bnav-icon>▶️</span><span class=bnav-label>يوتيوب</span></div><div class=bnav-item id=bnav-achievements onclick="switchTab('achievements')"><span class=bnav-icon>🏆</span><span class=bnav-label>الإنجازات</span></div><div class=bnav-item id=bnav-reminders onclick="switchTab('reminders')"><span class=bnav-icon>🔔</span><span class=bnav-label>تذكيرات</span></div><div class=bnav-item id=bnav-flashcards onclick="switchTab('flashcards')"><span class=bnav-icon>🃏</span><span class=bnav-label>بطاقات</span></div><div class=bnav-item id=bnav-terms onclick="switchTab('terms')"><span class=bnav-icon>🧠</span><span class=bnav-label>مصطلحات</span></div><div class=bnav-item id=bnav-english onclick="switchTab('english')"><span class=bnav-icon>🗣️</span><span class=bnav-label>إنجليزي</span></div><div class=bnav-item id=bnav-weights onclick="switchTab('weights')"><span class=bnav-icon>⚖️</span><span class=bnav-label>موازين</span></div><div class=bnav-item id=bnav-leaderboard onclick="switchTab('leaderboard')"><span class=bnav-icon>🥇</span><span class=bnav-label>ترتيب</span></div><div class=bnav-item id=bnav-settings onclick="switchTab('settings')"><span class=bnav-icon>⚙️</span><span class=bnav-label>الإعدادات</span></div></nav>
 <!-- ═══ STOP MODAL ═══ -->
 <div class="dk center hidden" id=stopModal><div class=ei>
 <div class=bn>⏹</div><h3>إيقاف نهائي</h3><p id=stopModalDesc>هل أتممت دراسة هذا الدرس؟</p><div class=f>
@@ -549,8 +623,8 @@ if(!t||!e)return
 if(!("Notification"in window))return void(e.textContent="المتصفح ده مش بيدعم الإشعارات — التذكيرات هتظهر جوه التطبيق بس.")
 const n=Notification.permission
 "granted"===n?(e.textContent="✅ الإشعارات مفعّلة — هتوصلك التذكيرات في وقتها.",t.style.opacity=".85"):e.textContent="denied"===n?"الإشعارات مرفوضة من إعدادات المتصفح — تقدر تسمح بها من إعدادات الموقع.":"لتلقي التذكيرات، اسمح للمتصفح بإرسال الإشعارات."}Array.isArray(E)||(E=s.map(t=>({name:t,lessons:[]}))),["HTML","CSS","JavaScript","Python","C++"].forEach(t=>{E.some(e=>e.name===t)||E.push({name:t,lessons:[]})}),E=E.filter(t=>t&&t.name).map(t=>({name:t.name,lessons:Array.isArray(t.lessons)?t.lessons:[]}))
-const K=["home","stopwatch","ai","subjects","scheduled","skipped","stats","goals","schedule","music","youtube","achievements","reminders","flashcards","terms","weights","leaderboard","settings"]
-function switchTab(t){if(!K.includes(t))return
+const K=["home","stopwatch","ai","subjects","scheduled","skipped","stats","goals","schedule","music","youtube","achievements","reminders","flashcards","terms","weights","leaderboard","settings","english"]
+function switchTab(t){if("english"===t&&window.enRender){try{enRender()}catch(e){}}if(!K.includes(t))return
 document.querySelectorAll(".page").forEach(t=>t.classList.remove("active")),document.querySelectorAll(".bnav-item").forEach(t=>t.classList.remove("active"))
 const e=o("page-"+t)
 e&&e.classList.add("active")
@@ -1917,5 +1991,218 @@ z("اتمسحت "+items.length+" مادة بكل اللي جواها","success")
 }
 
 cgInit()
-</script></body>
+</script><script>
+/* ══════════ ENGLISH DAILY DRILL (added 2026-12-11) ══════════ */
+var EN_KEY="genius_english_v1";
+var EN_DAYS=[
+{theme:"محطة الجاذبية",emoji:"🛰️",
+ repeat:"My station is a ring that spins, and the spin gives the crew gravity.",
+ speak:["Describe your artificial-gravity station in English. What shape is it, how does it spin, and why did you choose a ring and not a round island?",
+        "Explain in three sentences why spinning a ring creates gravity for the people inside it."],
+ write:["What problem does your station solve?","Describe the shape of the ring in one sentence.","Who would live and work on it?"],
+ words:[["spin","يلف / يدور"],["ring","حلقة"],["gravity","جاذبية"],["crew","طاقم"]]},
+{theme:"التصميم",emoji:"🎨",
+ repeat:"Design trained my eye, so I see shapes before I build them.",
+ speak:["Talk about graphic design in English. Which tools do you use, and what kind of work do you make for people?",
+        "How does design help you when you build a space project?"],
+ write:["Why did you start graphic design?","What do you design most often?","How does design make you a better engineer?"],
+ words:[["shape","شكل"],["layout","تخطيط"],["draft","مسودة"],["polish","يصقل / ينهي"]]},
+{theme:"الرياضيات",emoji:"📐",
+ repeat:"Calculus is how I describe change, and space is full of change.",
+ speak:["Explain in English why you love calculus, and give one example where it is useful.",
+        "Teach a friend one idea from calculus in 30 seconds, in simple English."],
+ write:["What is your favourite topic in math?","Where do you use calculus in your project?","What math do you want to learn next?"],
+ words:[["derivative","مشتقة"],["slope","ميل"],["rate","معدل"],["curve","منحنى"]]},
+{theme:"MIT",emoji:"🎓",
+ repeat:"I want to build things that work in space, and MIT is where I can learn how.",
+ speak:["Why do you want to study at MIT, and what do you want to build after you graduate?",
+        "Describe yourself in 30 seconds: who you are and why they should know you."],
+ write:["Why MIT and not another university?","What will you study there?","What will you build after you finish?"],
+ words:[["apply","يقدّم"],["major","تخصص"],["essay","مقال"],["deadline","موعد نهائي"]]},
+{theme:"الشاي والنجوم",emoji:"🌙",
+ repeat:"Every night I make tea with milk and look up at the stars.",
+ speak:["Describe your evening routine in English, and say why the stars calm you down.",
+        "Describe the night sky over Cairo as if you were telling a story to a child."],
+ write:["What do you do when you need to relax?","What do you see when you look up?","What does the sky make you feel?"],
+ words:[["sky","سماء"],["quiet","هادئ"],["stare","يحدّق"],["calm","يهدّي"]]},
+{theme:"المذاكرة",emoji:"⏱️",
+ repeat:"I study in short sessions, because my focus is better when I take breaks.",
+ speak:["Explain your study system in English: the timer, the lessons, the breaks, and why it works for you.",
+        "What is the hardest part of studying for you, and how do you fix it?"],
+ write:["How long is your best study session?","What distracts you most?","What will you change tomorrow?"],
+ words:[["focus","تركيز"],["break","استراحة"],["distract","يشوّش"],["routine","روتين"]]},
+{theme:"القاهرة",emoji:"🏙️",
+ repeat:"I live in Cairo, a city that never sleeps, and I study best at night.",
+ speak:["Describe Cairo to someone who has never been there, in English. What do you love about it and what is hard?",
+        "Describe your street in 30 seconds, from your door to the corner."],
+ write:["What is the loudest thing in your street?","What do you like about your city?","Where would you live if you could choose?"],
+ words:[["street","شارع"],["noise","ضوضاء"],["crowd","زحمة"],["neighbour","جار"]]},
+{theme:"الشغل",emoji:"💼",
+ repeat:"I earn money with small design jobs, and I save it for my applications.",
+ speak:["Talk about the work you do for money: who your clients are, what you make, and what you learned.",
+        "How do you explain the price of a design job to a client, in English?"],
+ write:["What was your first paid job?","How do you find clients?","What will you spend your savings on?"],
+ words:[["client","عميل"],["price","سعر"],["save","يوفّر"],["deliver","يسلّم"]]},
+{theme:"لما الحاجة تفشل",emoji:"🔧",
+ repeat:"When a design fails, I test one part at a time until I find the problem.",
+ speak:["Tell a story in English about something that did not work, and what you did next.",
+        "What do you say to yourself after a bad result? Say it in English, calmly."],
+ write:["What went wrong the last time?","What did you change?","What would you tell a friend who failed?"],
+ words:[["fail","يفشل"],["fix","يصلح"],["test","يختبر"],["again","من جديد"]]},
+{theme:"اشرح ببساطة",emoji:"🧩",
+ repeat:"Gravity keeps your feet on the floor, and in space we spin the station to get it back.",
+ speak:["Explain artificial gravity to a ten-year-old in English, using only simple words.",
+        "Answer in 30 seconds: what happens to your body in space without gravity?"],
+ write:["Explain gravity in one sentence.","Explain spinning in one sentence.","Explain why astronauts float in one sentence."],
+ words:[["float","يعوم"],["floor","أرضية"],["explain","يشرح"],["simple","بسيط"]]},
+{theme:"الطموح",emoji:"🚀",
+ repeat:"In ten years I want to be an engineer who builds habitats in orbit.",
+ speak:["Describe your life ten years from now in English: where you live, what you do, and who is with you.",
+        "What is one thing you will never give up, and why?"],
+ write:["Where do you want to work?","What will you build?","What kind of person do you want to be?"],
+ words:[["orbit","مدار"],["habitat","مسكن / موطن"],["engineer","مهندس"],["goal","هدف"]]},
+{theme:"الإنجليزي نفسه",emoji:"🗣️",
+ repeat:"I practice English every day, because my ideas are only useful if I can explain them.",
+ speak:["Talk about learning English in English: what is easy, what is hard, and how you practice.",
+        "Say this three times, faster each time: I want to explain my idea clearly."],
+ write:["Why do you want better English?","What stops you when you speak?","What will you practice tomorrow?"],
+ words:[["practice","يتدرب"],["explain","يشرح"],["clear","واضح"],["confident","واثق"]]},
+{theme:"عالم تحبه",emoji:"🔭",
+ repeat:"I could talk for hours about how Einstein thought, and why his questions were simple.",
+ speak:["Talk about a scientist you admire in English: what they discovered and why their story matters to you.",
+        "If you met that scientist today, what would you ask? Ask three questions."],
+ write:["Who do you admire most?","What did they discover?","What would you ask them?"],
+ words:[["discover","يكتشف"],["theory","نظرية"],["curious","فضولي"],["admire","يقدّر"]]},
+{theme:"الأسبوع الجاي",emoji:"📌",
+ repeat:"Next week I will finish my application and keep my English practice going.",
+ speak:["Plan next week in English: what you will finish, when, and what could stop you.",
+        "Say what you are proud of from this week, in 30 seconds."],
+ write:["What will you finish next week?","What could go wrong?","How will you keep going?"],
+ words:[["finish","ينهي"],["plan","خطة"],["proud","فخور"],["continue","يستمر"]]}
+];
+var ENS=(function(){var s={days:{}};try{var r=JSON.parse(localStorage.getItem(EN_KEY)||"null");if(r&&typeof r==="object"&&r)s=r}catch(e){}if(!s.days||typeof s.days!=="object")s.days={};return s})();
+var EN_T={};
+var EN_REC={k:null,mr:null,chunks:[],urls:{}};
+function enEl(id){return document.getElementById(id)}
+function enEsc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]})}
+function enPad(n){return n<10?"0"+n:""+n}
+function enKeyOf(d){return d.getFullYear()+"-"+enPad(d.getMonth()+1)+"-"+enPad(d.getDate())}
+function enToday(){return enKeyOf(new Date())}
+function enDayIdx(){var d=new Date();var a=new Date(d.getFullYear(),d.getMonth(),d.getDate());var b=new Date(d.getFullYear(),0,1);return Math.round((a-b)/86400000)}
+function enSave(){try{localStorage.setItem(EN_KEY,JSON.stringify(ENS))}catch(e){}}
+function enRec(key){var d=ENS.days[key];if(!d||typeof d!=="object")d={};if(!d.steps||typeof d.steps!=="object")d.steps={};if(!Array.isArray(d.write))d.write=["","",""];while(d.write.length<3)d.write.push("");if(!Array.isArray(d.words))d.words=[false,false,false,false];ENS.days[key]=d;return d}
+function enProg(key){var d=ENS.days[key];if(!d||!d.steps)return 0;var n=0;["repeat","speak1","speak2","write","words"].forEach(function(k){if(d.steps[k])n++});return n}
+function enPlan(idx){var t=EN_DAYS[((idx%EN_DAYS.length)+EN_DAYS.length)%EN_DAYS.length];return{theme:t.theme,emoji:t.emoji,steps:[
+{k:"repeat",icon:"🗣️",title:"ردّد الجملة",sub:"اسمعها 3 مرات، وبعدها قولها بصوت عالي من غير ما تبص",type:"repeat",text:t.repeat},
+{k:"speak1",icon:"🎤",title:"اتكلم 60 ثانية",sub:"سجّل نفسك لو حابب — المهم متسكتش",type:"speak",sec:60,prompt:t.speak[0]},
+{k:"speak2",icon:"⚡",title:"كلام سريع 30 ثانية",sub:"نفس الفكرة، أسرع وبدون وقفة",type:"speak",sec:30,prompt:t.speak[1]},
+{k:"write",icon:"✍️",title:"اكتب 3 سطور",sub:"جملة واحدة لكل سؤال، بالإنجليزي",type:"write",prompts:t.write},
+{k:"words",icon:"📚",title:"كلمات النهارده",sub:"اسمع كل كلمة وقولها ومعناها",type:"words",words:t.words}]}}
+function enStreak(){var n=0,d=new Date(),guard=0;if(enProg(enKeyOf(d))<5)d.setDate(d.getDate()-1);while(enProg(enKeyOf(d))>=5&&guard++<4000){n++;d.setDate(d.getDate()-1)}return n}
+function enBest(){var keys=Object.keys(ENS.days).sort(),best=0,cur=0,prev=null;keys.forEach(function(k){if(enProg(k)<5){cur=0;prev=null;return}var d=new Date(k+"T12:00:00");if(prev&&Math.round((d-prev)/86400000)===1)cur++;else cur=1;prev=d;if(cur>best)best=cur});return best}
+function enTotal(){var n=0;Object.keys(ENS.days).forEach(function(k){if(enProg(k)>=5)n++});return n}
+function enVoice(){try{var vs=window.speechSynthesis.getVoices()||[];return vs.filter(function(v){return /^en/i.test(v.lang)}).sort(function(a,b){var s=function(v){return /en[-_]US/i.test(v.lang)?0:/en[-_]GB/i.test(v.lang)?1:2};return s(a)-s(b)})[0]||null}catch(e){return null}}
+function enSpeak(text,rate){try{if(!window.speechSynthesis){enToast("المتصفح مش بيدعم النطق","error");return}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(text));u.lang="en-US";u.rate=rate||0.9;var v=enVoice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){enToast("النطق مش شغال هنا","error")}}
+function enToast(msg,kind){try{if(typeof z==="function"){z(msg,kind||"success")}}catch(e){}}
+function enFmt(s){return Math.floor(s/60)+":"+enPad(s%60)}
+function enSecOf(k){var p=enPlan(enDayIdx());for(var i=0;i<p.steps.length;i++)if(p.steps[i].k===k)return p.steps[i].sec||60;return 60}
+function enTGet(k){if(!EN_T[k])EN_T[k]={left:enSecOf(k),total:enSecOf(k),run:false,id:null};return EN_T[k]}
+function enTRender(k){var t=EN_T[k];if(!t)return;var c=enEl("enClock_"+k),b=enEl("enTbar_"+k),btn=enEl("enTbtn_"+k);
+if(c){c.textContent=enFmt(t.left);c.classList.toggle("run",!!t.run)}
+if(b)b.style.width=Math.min(100,100*(t.total-t.left)/t.total)+"%";
+if(btn)btn.textContent=t.run?"⏸ وقف":(t.left<t.total&&t.left>0?"▶ كمّل":"▶ ابدأ")}
+function enTimerToggle(k){var t=enTGet(k);
+if(t.run){clearInterval(t.id);t.id=null;t.run=false;enTRender(k);return}
+if(t.left<=0)t.left=t.total;
+t.run=true;enTRender(k);
+t.id=setInterval(function(){t.left--;if(t.left<=0){clearInterval(t.id);t.id=null;t.run=false;t.left=0;enTRender(k);enDone(k,true);enToast("خلصت "+enFmt(t.total)+" ⚡","success")}else enTRender(k)},1000)}
+function enTimerReset(k){var t=enTGet(k);if(t.id)clearInterval(t.id);EN_T[k]={left:enSecOf(k),total:enSecOf(k),run:false,id:null};enTRender(k)}
+function enRecToggle(k){
+ if(EN_REC.mr&&EN_REC.k===k&&EN_REC.mr.state==="recording"){EN_REC.mr.stop();return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){enToast("جهازك مش بيدعم التسجيل هنا","error");return}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+  var mr=new MediaRecorder(stream);EN_REC.chunks=[];
+  mr.ondataavailable=function(e){if(e.data&&e.data.size)EN_REC.chunks.push(e.data)};
+  mr.onstop=function(){try{stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
+   var blob=new Blob(EN_REC.chunks,{type:mr.mimeType||"audio/webm"});
+   if(EN_REC.urls[k]){try{URL.revokeObjectURL(EN_REC.urls[k])}catch(e){}}
+   EN_REC.urls[k]=URL.createObjectURL(blob);EN_REC.mr=null;EN_REC.k=null;enRecRender(k);enToast("اتسجلت — اسمعها دلوقتي","success")};
+  EN_REC.mr=mr;EN_REC.k=k;mr.start();enRecRender(k);
+ }).catch(function(){enToast("محتاج إذن الميكروفون عشان أسجل","error")})}
+function enRecClear(k){if(EN_REC.urls[k]){try{URL.revokeObjectURL(EN_REC.urls[k])}catch(e){}delete EN_REC.urls[k]}enRecRender(k)}
+function enRecRender(k){var box=enEl("enRec_"+k),btn=enEl("enRecbtn_"+k);var recording=!!(EN_REC.mr&&EN_REC.k===k&&EN_REC.mr.state==="recording");
+if(btn){btn.textContent=recording?"⏹ وقف التسجيل":"🎙 سجّل صوتك";btn.classList.toggle("on",recording)}
+if(!box)return;
+if(EN_REC.urls[k]){box.innerHTML='<audio class=en-audio controls src="'+EN_REC.urls[k]+'"></audio><button class="en-mini" onclick="enRecClear(\''+k+'\')" style="margin-top:8px">🗑 امسح التسجيل</button>'}
+else box.innerHTML=""}
+function enDone(k,val){var key=enToday(),d=enRec(key);d.steps[k]=!!val;enSave();enSync();
+ if(val){var p=enProg(key);if(p>=5)enToast("خلصت تدريب النهارده كله 🎉","success")}}
+function enWrite(i,v){var key=enToday(),d=enRec(key);d.write[i]=String(v||"");
+var words=String(v||"").trim().split(/\s+/).filter(Boolean).length;
+var wc=enEl("enWC_"+i);if(wc)wc.textContent=words+" كلمة";
+var all=d.write.slice(0,3).every(function(t){return String(t||"").trim().split(/\s+/).filter(Boolean).length>=4});
+enSave();
+if(all&&!d.steps.write)enDone("write",true);else if(!all&&d.steps.write)enDone("write",false);else enSync()}
+function enWordTap(i){var key=enToday(),d=enRec(key);d.words[i]=!d.words[i];enSave();
+var row=enEl("enW_"+i);if(row)row.classList.toggle("on",!!d.words[i]);
+var all=d.words.slice(0,4).every(Boolean);
+if(all&&!d.steps.words)enDone("words",true);else if(!all&&d.steps.words)enDone("words",false);else enSync()}
+function enStepHTML(s,rec){
+ var done=!!rec.steps[s.k];
+ var h='<div class="en-step'+(done?" done":"")+'" id="enStep_'+s.k+'"><div class=en-step-head><div class=en-step-ico>'+s.icon+'</div><div style=min-width:0><div class=en-step-title>'+s.title+'</div><div class=en-step-sub>'+s.sub+'</div></div><button class="en-check'+(done?" on":"")+'" id="enCheck_'+s.k+'" onclick="enToggle(\''+s.k+'\')" aria-label="تم">'+(done?"✓":"")+'</button></div>';
+ if(s.type==="repeat"){
+  h+='<div class="en-sentence en-ltr">'+enEsc(s.text)+'</div><div class=en-tools><button class=en-mini data-t="'+enEsc(s.text)+'" onclick="enSpeak(this.dataset.t,0.9)">🔊 اسمعها</button><button class=en-mini data-t="'+enEsc(s.text)+'" onclick="enSpeak(this.dataset.t,0.6)">🐢 ببطء</button><button class="en-mini'+(done?" on":"")+'" onclick="enToggle(\'repeat\')">✓ قولتها 3 مرات</button></div>';
+ }else if(s.type==="speak"){
+  h+='<div class="en-prompt en-ltr">'+enEsc(s.prompt)+'</div><div class=en-clock id="enClock_'+s.k+'">'+enFmt(s.sec)+'</div><div class=en-tbar><i id="enTbar_'+s.k+'"></i></div><div class=en-tools><button class=en-mini id="enTbtn_'+s.k+'" onclick="enTimerToggle(\''+s.k+'\')">▶ ابدأ</button><button class=en-mini onclick="enTimerReset(\''+s.k+'\')">↺ تصفير</button><button class=en-mini data-t="'+enEsc(s.prompt)+'" onclick="enSpeak(this.dataset.t,0.9)">🔊 اسمع السؤال</button><button class=en-mini id="enRecbtn_'+s.k+'" onclick="enRecToggle(\''+s.k+'\')">🎙 سجّل صوتك</button></div><div class=en-rec-box id="enRec_'+s.k+'"></div>';
+ }else if(s.type==="write"){
+  h+='<div id=enWriteBox>';
+  for(var i=0;i<3;i++){
+   h+='<div class=en-wq>'+enEsc(s.prompts[i])+'</div><textarea class=en-w id="enW_'+i+'" oninput="enWrite('+i+',this.value)" placeholder="Write one sentence in English…" rows=2>'+enEsc(rec.write[i]||"")+'</textarea><div class=en-wl><span id="enWC_'+i+'">'+String(rec.write[i]||"").trim().split(/\s+/).filter(Boolean).length+' كلمة</span><span>4 كلمات على الأقل</span></div>';
+  }
+  h+='</div>';
+ }else if(s.type==="words"){
+  h+='<div>';
+  for(var j=0;j<s.words.length;j++){
+   h+='<div class="en-word'+(rec.words[j]?" on":"")+'" id="enW_'+j+'" onclick="enWordTap('+j+')"><b>'+enEsc(s.words[j][0])+'</b><span>'+enEsc(s.words[j][1])+'</span><button class=en-spk data-t="'+enEsc(s.words[j][0])+'" onclick="event.stopPropagation();enSpeak(this.dataset.t,0.85)">🔊</button></div>';
+  }
+  h+='</div><div class="tiny muted" style=margin-top:2px>دوس على الكلمة بعد ما تقولها عشان تتعلّم إنها خلصت</div>';
+ }
+ return h+'</div>'}
+function enToggle(k){var key=enToday(),d=enRec(key);enDone(k,!d.steps[k])}
+function enSync(){
+ var key=enToday(),p=enProg(key),bar=enEl("enBar"),lab=enEl("enProgLabel");
+ if(bar)bar.style.width=(100*p/5)+"%";
+ if(lab)lab.innerHTML='<span class=en-num>'+p+' / 5</span>';
+ var st=enEl("enStreak");if(st)st.textContent=enStreak();
+ var plan=enPlan(enDayIdx());
+ plan.steps.forEach(function(s){var done=!!enRec(key).steps[s.k];
+  var card=enEl("enStep_"+s.k);if(card)card.classList.toggle("done",done);
+  var chk=enEl("enCheck_"+s.k);if(chk){chk.classList.toggle("on",done);chk.textContent=done?"✓":""}});
+ var wk=enEl("enWeek");
+ if(wk){var out="",t=new Date();
+  for(var i=6;i>=0;i--){var d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i);var k=enKeyOf(d);var ok=enProg(k)>=5;
+   out+='<div class="en-dot'+(ok?" on":"")+(i===0?" today":"")+'" title="'+k+'">'+(ok?"✓":d.getDate())+'</div>'}
+  wk.innerHTML=out}
+ var stats=enEl("enStats");
+ if(stats)stats.innerHTML='<div class=en-stat><b>'+enStreak()+'</b><span>🔥 أيام متتالية</span></div><div class=en-stat><b>'+enTotal()+'</b><span>✅ أيام كاملة</span></div><div class=en-stat><b>'+enBest()+'</b><span>🏆 أطول سلسلة</span></div>';
+ var note=enEl("enDoneNote");
+ if(note)note.textContent=p>=5?"خلصت تدريب النهارده كله ✅ تدريب جديد مستنيك بكرة.":("فاضل "+(5-p)+" خطوات النهارده — 5 دقايق وخلاص.");
+ enRenderHome()}
+function enRender(){
+ var box=enEl("enSteps");if(!box)return;
+ var key=enToday(),rec=enRec(key),plan=enPlan(enDayIdx());
+ var th=enEl("enTheme");if(th)th.innerHTML=plan.emoji+" النهارده: "+enEsc(plan.theme);
+ box.innerHTML=plan.steps.map(function(s){return enStepHTML(s,rec)}).join("");
+ plan.steps.forEach(function(s){if(s.type==="speak"){enTGet(s.k);enTRender(s.k);enRecRender(s.k)}});
+ enSync()}
+function enRenderHome(){
+ var el=enEl("enHomeCard");if(!el)return;
+ var key=enToday(),p=enProg(key),plan=enPlan(enDayIdx());
+ if(p>=5){el.innerHTML='<div class=en-home-card><div class=en-home-row><div style=font-size:22px>✅</div><div style=min-width:0><div class=en-home-t>تدريب الإنجليزي خلص النهارده</div><div class=en-home-s>🔥 '+enStreak()+' يوم متتالي — تدريب جديد بكرة الصبح</div></div></div></div>';return}
+ el.innerHTML='<div class=en-home-card><div class=en-home-row><div style=font-size:22px>'+plan.emoji+'</div><div style=min-width:0><div class=en-home-t>تدريب إنجليزي — 5 دقايق</div><div class=en-home-s>'+enEsc(plan.theme)+' — <span class=en-num>'+p+' / 5</span> خطوات</div></div><button class=en-home-b onclick="switchTab(\'english\')">'+(p?"كمّل":"ابدأ")+'</button></div></div>'}
+(function enBoot(){function go(){try{enRenderHome();var pg=enEl("page-english");if(pg&&pg.classList.contains("active"))enRender()}catch(e){if(window.console)console.error("english module",e)}}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
+
+</script>
+</body>
 </html>
