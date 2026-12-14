@@ -20,6 +20,19 @@
 .ai-caret{display:inline-block;width:6px;height:13px;margin-inline-start:3px;background:var(--af);border-radius:2px;vertical-align:-2px;animation:.9s steps(1) infinite aiBlink}
 .cz{border:1px solid var(--aj);border-radius:999px;padding:6px 13px;background:transparent;color:var(--as);font-size:12.5px;cursor:pointer;transition:.15s}
 .cz:hover{border-color:var(--af);color:var(--af)}
+
+/* skeletons: grey shimmer shapes while a list is still loading */
+.skel{position:relative;overflow:hidden;background:color-mix(in srgb,var(--as) 9%,transparent);border-radius:7px}
+.skel::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--as) 11%,transparent),transparent);animation:skelSweep 1.25s ease-in-out infinite}
+@keyframes skelSweep{to{transform:translateX(100%)}}
+.skel-yt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--ba);border-radius:var(--ay);padding:8px;background:var(--bd)}
+.skel-yt .skel-thumb{width:128px;aspect-ratio:16/9;flex:none;border-radius:8px}
+.skel-yt .skel-lines{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;padding-top:6px}
+.skel-line{height:11px;border-radius:6px}
+.skel-lb{display:flex;gap:11px;align-items:center;padding:11px 13px;border-radius:var(--ay);background:var(--bd);border:1px solid var(--ba)}
+.skel-av{width:36px;height:36px;border-radius:50%;flex:none}
+.skel-lb .skel-lines{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+@media (prefers-reduced-motion:reduce){.skel::after{animation:none}}
 </style><style id="sndui">
 .snd-card{padding:14px}
 .snd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
@@ -2769,7 +2782,7 @@ const e=o("ytPlayerCard")
 e&&(e.style.display="none")}function Mo(t,e){/^[\w-]{11}$/.test(t)&&Co(`https://www.youtube-nocookie.com/embed/${t}?autoplay=1&rel=0&hl=ar`,"▶ "+(e||""),`https://www.youtube.com/watch?v=${t}`)}function Do(e,n){const s=(t[o("ytSubjSelect").value]||[])[n]
 s&&s.id&&Co(`https://www.youtube-nocookie.com/embed/videoseries?list=${"UU"+s.id.slice(2)}&hl=ar`,"📺 "+s.name,s.url)}function Io(){const t=(o("ytPasteLink").value||"").trim().match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)
 t?Mo(t[1],"فيديو من رابط"):z("الرابط مش واضح — الصق رابط فيديو يوتيوب","error")}function Ao(){const t=(o("ytApiKey").value||"").trim()
-t?localStorage.setItem("genius_yt_key",t):localStorage.removeItem("genius_yt_key"),z(t?"تم حفظ المفتاح ✅":"تم مسح المفتاح")}function Eo(t){return`<button type="button" class="yt-vid" onclick="Mo('${t.id}', this.dataset.t)" data-t="${u(t.title)}">\n<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${t.id}/mqdefault.jpg">\n<span style="min-width:0"><span class="vt">${u(t.title)}</span><span class="vm" style="display:block">${u(t.channel||"")}${t.meta?" · "+u(t.meta):""}</span></span>\n</button>`}async function _o(t,e){const n=new AbortController,s=setTimeout(()=>n.abort(),e||9e3)
+t?localStorage.setItem("genius_yt_key",t):localStorage.removeItem("genius_yt_key"),z(t?"تم حفظ المفتاح ✅":"تم مسح المفتاح")}function Eo(t){return`<button type="button" class="yt-vid" onclick="Mo('${t.id}', this.dataset.t)" data-t="${u(t.title)}">\n<img loading="lazy" decoding="async" width="320" height="180" alt="" src="https://i.ytimg.com/vi/${t.id}/mqdefault.jpg">\n<span style="min-width:0"><span class="vt">${u(t.title)}</span><span class="vm" style="display:block">${u(t.channel||"")}${t.meta?" · "+u(t.meta):""}</span></span>\n</button>`}async function _o(t,e){const n=new AbortController,s=setTimeout(()=>n.abort(),e||9e3)
 try{const e=await fetch(t,{signal:n.signal})
 if(!e.ok)throw new Error("http "+e.status)
 return await e.json()}finally{clearTimeout(s)}}async function Bo(t){const e=localStorage.getItem("genius_yt_key")
@@ -2779,7 +2792,7 @@ return((await _o(n,1e4)).items||[]).filter(t=>t.id&&t.id.videoId).map(t=>({id:t.
 return e?{id:e[1],title:t.title,channel:t.uploaderName,meta:t.uploadedDate||""}:null}).filter(Boolean)
 if(n.length)return n.slice(0,15)}catch(t){}return null}async function Ro(t){jo=t
 const e=o("ytResultsCard"),n=o("ytResults"),s=o("ytResultsTitle")
-e.style.display="block",s.innerHTML='<span class="ico">🔎</span>'+u(t),n.innerHTML='<div class="empty-hint" style="grid-column:1/-1">⏳ بدوّر...</div>'
+e.style.display="block",s.innerHTML='<span class="ico">🔎</span>'+u(t),n.innerHTML=skelList("yt",4)
 try{e.scrollIntoView({block:"start",behavior:"smooth"})}catch(t){}let a=null,i=!1
 try{a=await Bo(t)}catch(t){i=!0}if(!a||!a.length)try{a=await Ho(t)}catch(t){}t===jo&&(a&&a.length?n.innerHTML=a.map(Eo).join(""):n.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="empty-ico">📡</div>\n<div class="empty-title">البحث جوه الأب مش متاح دلوقتي</div>\n<div class="empty-hint">${i?"المفتاح اللي حطيته مش شغال أو خلصت الحصة. ":"الخدمة العامة المجانية مش بتردّ. "}افتح الإعدادات تحت وحط مفتاح YouTube API بتاعك، أو جرّب تاني بعد شوية. القنوات تحت لسه بتشتغل جوه الأب.</div>\n<a class="btn btn-sm" style="margin-top:10px" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t)}">افتح البحث على يوتيوب ↗</a></div>`)}function Go(){const t=o("ytSubjSelect"),e=t?t.value:""
 let n=(o("ytLessonInput").value||"").trim()
@@ -2829,12 +2842,12 @@ const a=x.reduce((t,e)=>t+(e.mins||0),0),i=o("lbMyStats")
 i&&(i.textContent=`${(a/60).toFixed(1)} ساعة — ${C.length} درس مكتمل`),aa()}async function oa(){if(!Fo.ready||!Fo.user)return void z("سجّل دخولك أولاً","error")
 const t=Fo.user,e=x.reduce((t,e)=>t+(e.mins||0),0)
 try{await Fo.setDoc(Fo.doc(Fo.db,"leaderboard",t.uid),{name:t.displayName||"مجهول",photo:t.photoURL||"",hours:parseFloat((e/60).toFixed(2)),lessons:C.length,updatedAt:(new Date).toISOString()}),z("🏆 تم تحديث نقاطك في الترتيب!"),aa()}catch(t){z("خطأ: "+(t.message||t),"error")}}async function aa(){const t=o("lbList")
-if(t&&Fo.ready&&Fo.user){t.innerHTML='<div class="tiny muted" style="text-align:center;padding:18px">🔄 جاري التحميل...</div>'
+if(t&&Fo.ready&&Fo.user){t.innerHTML=skelList("lb",6)
 try{const e=Fo.query(Fo.collection(Fo.db,"leaderboard"),Fo.orderBy("hours","desc"),Fo.limit(20)),n=await Fo.getDocs(e),s=[]
 if(n.forEach(t=>s.push({uid:t.id,...t.data()})),!s.length)return void(t.innerHTML=Dt("🏅","مفيش حد لسه","كن الأول — اضغط «حدّث نقاطي»."))
 const a=["🥇","🥈","🥉"],i=Fo.user.uid
 t.innerHTML=s.map((t,e)=>{const n=t.uid===i
-return`<div class="lb-item ${n?"me":""}">\n<div class="lb-rank">${a[e]||e+1}</div>\n${t.photo?`<img class="lb-av" src="${u(t.photo)}" alt="">`:'<div class="lb-av"></div>'}\n<div style="flex:1;min-width:0">\n<div class="lb-name">${u(t.name||"مجهول")}${n?" (أنت)":""}</div>\n<div class="lb-sub">${(t.hours||0).toFixed(1)} ساعة · ${t.lessons||0} درس</div>\n</div>\n</div>`}).join("")
+return`<div class="lb-item ${n?"me":""}">\n<div class="lb-rank">${a[e]||e+1}</div>\n${t.photo?`<img class="lb-av" loading="lazy" decoding="async" src="${u(t.photo)}" alt="">`:'<div class="lb-av"></div>'}\n<div style="flex:1;min-width:0">\n<div class="lb-name">${u(t.name||"مجهول")}${n?" (أنت)":""}</div>\n<div class="lb-sub">${(t.hours||0).toFixed(1)} ساعة · ${t.lessons||0} درس</div>\n</div>\n</div>`}).join("")
 const c=s.findIndex(t=>t.uid===i),l=o("lbMyRankBadge")
 l&&-1!==c&&(l.textContent="#"+(c+1))}catch(e){t.innerHTML=Dt("📡","مش قادر أحمّل الترتيب","اتأكد من الاتصال بالإنترنت وجرب تاني.")}}}let ia=null
 function ca(){const t=t=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${t}" height="${t}" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0a0a0a"/><text y="380" x="86" font-size="360">💡</text></svg>`),e={name:"Genius Study Manager",short_name:"Genius",description:"تطبيق مذاكرة عربي متكامل",start_url:".",scope:".",display:"standalone",orientation:"portrait-primary",background_color:"#0a0a0a",theme_color:"#0a0a0a",lang:"ar",dir:"rtl",icons:[{src:t(192),sizes:"192x192",type:"image/svg+xml",purpose:"any"},{src:t(512),sizes:"512x512",type:"image/svg+xml",purpose:"any maskable"}],shortcuts:[{name:"الرئيسية",url:"./#home"},{name:"المواد",url:"./#subjects"}]},n=o("manifestLink")
@@ -3703,6 +3716,20 @@ function enRenderHome(){
 (function enBoot(){function go(){try{enRenderHome();var pg=enEl("page-english");if(pg&&pg.classList.contains("active"))enRender()}catch(e){if(window.console)console.error("english module",e)}}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
 
+</script>
+<script>
+/* skeletons: grey placeholder rows in place of a blank area or a spinner */
+function skelList(kind,count){
+  var out="",i;
+  for(i=0;i<count;i++){
+    if(kind==="yt"){
+      out+='<div class="skel-yt" aria-hidden="true"><div class="skel skel-thumb"></div><div class="skel-lines"><div class="skel skel-line" style="width:88%"></div><div class="skel skel-line" style="width:54%"></div></div></div>';
+    }else{
+      out+='<div class="skel-lb" aria-hidden="true"><div class="skel skel-av"></div><div class="skel-lines"><div class="skel skel-line" style="width:46%"></div><div class="skel skel-line" style="width:30%"></div></div></div>';
+    }
+  }
+  return out;
+}
 </script>
 </body>
 </html>
